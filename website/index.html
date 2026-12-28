@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hellProxy: open-source CAPTCHA solver extension for Chrome</title>
-<meta name="description" content="Free, open-source Chrome extension for reCAPTCHA v2, hCaptcha and Cloudflare Turnstile checkboxes. Image models run on your device, with no API key.">
+<title>Free CAPTCHA Solver Extension for Chrome, Open Source | hellProxy</title>
+<meta name="description" content="Free, open-source CAPTCHA solver for Chrome. Solves reCAPTCHA v2 and hCaptcha images on your device and clicks Turnstile checkboxes. No API key.">
 <meta name="theme-color" content="#FAFAFA">
 <script>
   // Set the theme before the first paint.
@@ -15,12 +15,29 @@
 </script>
 <link rel="canonical" href="https://vrushal09.github.io/hellProxy/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="hellProxy">
 <meta property="og:url" content="https://vrushal09.github.io/hellProxy/">
 <meta property="og:image" content="https://vrushal09.github.io/hellProxy/assets/social-preview.png">
 <meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="hellProxy: open-source CAPTCHA solver extension">
 <meta property="og:description" content="Solves image CAPTCHAs on your own device. Free, MIT licensed, no API key.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "hellProxy",
+  "description": "Free, open-source CAPTCHA solver extension for Chrome that runs its image models on your device.",
+  "url": "https://vrushal09.github.io/hellProxy/",
+  "image": "https://vrushal09.github.io/hellProxy/assets/social-preview.png",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome 111 or newer",
+  "downloadUrl": "https://github.com/vrushal09/hellProxy/releases/latest",
+  "sameAs": "https://github.com/vrushal09/hellProxy",
+  "author": { "@type": "Person", "name": "Mehta Vrushal", "url": "https://github.com/vrushal09" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,8 +142,8 @@
 <section class="block" id="supported">
   <h2>Supported CAPTCHAs</h2>
   <ul class="support">
-    <li><img src="assets/recaptcha.svg" alt="" width="24" height="24"><span>reCAPTCHA v2</span><small>Image grids</small></li>
-    <li><img src="assets/hcaptcha.png" alt="" width="24" height="24"><span>hCaptcha</span><small>Image challenges</small></li>
+    <li><img src="assets/recaptcha.svg" alt="" width="24" height="24"><span><a href="recaptcha-solver/">reCAPTCHA v2</a></span><small>Image grids</small></li>
+    <li><img src="assets/hcaptcha.png" alt="" width="24" height="24"><span><a href="hcaptcha-solver/">hCaptcha</a></span><small>Image challenges</small></li>
     <li><img src="assets/cloudflare.svg" alt="" width="24" height="24"><span>Cloudflare Turnstile</span><small>Checkbox click only</small></li>
   </ul>
 </section>

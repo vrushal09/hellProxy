@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free hCaptcha Solver for Chrome, Open Source | hellProxy</title>
+<meta name="description" content="A free, open-source hCaptcha solver for Chrome. It answers image grids and multiple choice challenges on your device, with no API key or account.">
+<script>
+  // Same theme as the homepage: the visitor's choice, or the system's.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  if (!["light", "dark"].includes(document.documentElement.dataset.theme)) {
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+</script>
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy/hcaptcha-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hellProxy">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy/hcaptcha-solver/">
+<meta property="og:title" content="Free hCaptcha solver for Chrome">
+<meta property="og:description" content="hellProxy opens the hCaptcha checkbox and answers its image challenges with small models that run on your device.">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy/assets/social-preview.png">
+<meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="nav plain">
+  <a href="../" aria-label="hellProxy home"><img class="on-light" src="../assets/lockup-light.svg" alt="hellProxy" width="190" height="36"><img class="on-dark" src="../assets/lockup-dark.svg" alt="hellProxy" width="190" height="36"></a>
+  <a href="https://github.com/vrushal09/hellProxy">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Free hCaptcha solver for Chrome</h1>
+  <p class="lede">hellProxy opens the hCaptcha checkbox and answers its image challenges with small models that run on your device.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy">View the source</a>
+  </div>
+</section>
+
+<article class="guide">
+  <h2>What it solves</h2>
+  <table>
+    <tr><th scope="col">Challenge</th><th scope="col">Supported</th></tr>
+    <tr><td>Checkbox</td><td>Yes</td></tr>
+    <tr><td>Image grid (“pick every image with a cat”)</td><td>Yes, if a model matches the prompt</td></tr>
+    <tr><td>Multiple choice</td><td>Yes, if a model matches the prompt</td></tr>
+    <tr><td>Click a spot on an image</td><td>No, it asks for a new challenge</td></tr>
+  </table>
+
+  <h2>How it works</h2>
+  <p>hCaptcha asks about many different things, so one model isn't enough. hellProxy reads the prompt and picks from a list of 487 small models, such as cats, airplanes or bridges.</p>
+  <p>The first time a model is needed, the extension downloads it from the <a href="https://github.com/QIN2DIM/hcaptcha-challenger">hcaptcha-challenger</a> release on GitHub and keeps it for next time. Your CAPTCHA images aren't uploaded.</p>
+  <p>If no model matches the prompt, or GitHub can't be reached, hellProxy asks for a new challenge.</p>
+
+  <h2>Install it</h2>
+  <ol>
+    <li>Download the ZIP from the <a href="https://github.com/vrushal09/hellProxy/releases/latest">latest release</a> and unzip it to a permanent folder.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+    <li>Choose <b>Load unpacked</b> and select the folder.</li>
+  </ol>
+  <p>It needs Chrome 111 or newer. There is no account, API key or settings page.</p>
+
+  <h2>Where to use it</h2>
+  <p>Use it on sites you own or have permission to automate, such as for testing, research and accessibility. You are responsible for following the law and each site's terms.</p>
+
+  <p>See also: <a href="../recaptcha-solver/">reCAPTCHA v2 solver</a> and <a href="../">everything hellProxy supports</a>.</p>
+</article>
+</main>
+
+<footer>
+  <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. hellProxy is not affiliated with or endorsed by the CAPTCHA providers it names.</p>
+</footer>
+</div>
+</body>
+</html>

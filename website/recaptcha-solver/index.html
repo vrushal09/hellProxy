@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free reCAPTCHA v2 Solver for Chrome, No API Key | hellProxy</title>
+<meta name="description" content="A free, open-source reCAPTCHA v2 solver for Chrome. It ticks the checkbox and answers 3×3 and 4×4 image grids on your device, with no API key.">
+<script>
+  // Same theme as the homepage: the visitor's choice, or the system's.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  if (!["light", "dark"].includes(document.documentElement.dataset.theme)) {
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+</script>
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy/recaptcha-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hellProxy">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy/recaptcha-solver/">
+<meta property="og:title" content="Free reCAPTCHA v2 solver for Chrome">
+<meta property="og:description" content="hellProxy ticks the reCAPTCHA checkbox and picks the matching images with models that run inside your browser.">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy/assets/social-preview.png">
+<meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="nav plain">
+  <a href="../" aria-label="hellProxy home"><img class="on-light" src="../assets/lockup-light.svg" alt="hellProxy" width="190" height="36"><img class="on-dark" src="../assets/lockup-dark.svg" alt="hellProxy" width="190" height="36"></a>
+  <a href="https://github.com/vrushal09/hellProxy">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Free reCAPTCHA v2 solver for Chrome</h1>
+  <p class="lede">hellProxy ticks the reCAPTCHA checkbox and picks the matching images with models that run inside your browser.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy">View the source</a>
+  </div>
+</section>
+
+<article class="guide">
+  <h2>What it solves</h2>
+  <table>
+    <tr><th scope="col">Challenge</th><th scope="col">Supported</th></tr>
+    <tr><td>“I'm not a robot” checkbox</td><td>Yes</td></tr>
+    <tr><td>3×3 image grid</td><td>Yes</td></tr>
+    <tr><td>3×3 grid where new images replace the ones you pick</td><td>Yes</td></tr>
+    <tr><td>4×4 grid cut from one picture</td><td>Yes</td></tr>
+    <tr><td>Audio challenge</td><td>No</td></tr>
+    <tr><td>Invisible reCAPTCHA scoring and reCAPTCHA v3</td><td>No</td></tr>
+  </table>
+  <p>reCAPTCHA v3 shows no puzzle. It gives each visit a score, so there are no images for a solver to answer.</p>
+
+  <h2>How it works</h2>
+  <p>Two ONNX models come with the extension. One looks at each tile of a 3×3 grid on its own. The other reads a 4×4 grid as a single picture. Both run on your device through ONNX Runtime Web, so your CAPTCHA images aren't uploaded.</p>
+  <p>The extension asks reCAPTCHA for its English version, because the models match English object names.</p>
+
+  <h2>Objects it recognises</h2>
+  <ul>
+    <li><b>Both grid types:</b> bicycles, buses, chimneys, crosswalks, fire hydrants, motorcycles, parking meters, stairs, taxis, tractors and traffic lights.</li>
+    <li><b>3×3 grids only:</b> boats, bridges, cars, mountains and palm trees.</li>
+  </ul>
+
+  <h2>Install it</h2>
+  <ol>
+    <li>Download the ZIP from the <a href="https://github.com/vrushal09/hellProxy/releases/latest">latest release</a> and unzip it to a permanent folder.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+    <li>Choose <b>Load unpacked</b> and select the folder.</li>
+  </ol>
+  <p>It needs Chrome 111 or newer. There is no account, API key or settings page.</p>
+
+  <h2>Where to use it</h2>
+  <p>Use it on sites you own or have permission to automate, such as for testing, research and accessibility. You are responsible for following the law and each site's terms.</p>
+
+  <p>See also: <a href="../hcaptcha-solver/">hCaptcha solver</a> and <a href="../">everything hellProxy supports</a>.</p>
+</article>
+</main>
+
+<footer>
+  <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. hellProxy is not affiliated with or endorsed by the CAPTCHA providers it names.</p>
+</footer>
+</div>
+</body>
+</html>
