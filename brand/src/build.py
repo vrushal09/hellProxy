@@ -5,10 +5,11 @@
 
 (c) 2026 Mehta Vrushal
 """
+import struct
+import zlib
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 
 OUT = Path(__file__).resolve().parent.parent
 
@@ -233,8 +234,23 @@ def canvas(h, w, reach=0.5):
 
 
 def save(img, path, n=1):
-    im = Image.fromarray(scale(img, n))
-    im.quantize(16, dither=Image.Dither.NONE).save(OUT / path, optimize=True)
+    """Write an indexed-colour PNG."""
+    img = scale(img, n)
+    h, w = img.shape[:2]
+    colors, index = np.unique(img.reshape(-1, 3), axis=0, return_inverse=True)
+    rows = np.zeros((h, w + 1), np.uint8)  # each row starts with filter type 0
+    rows[:, 1:] = index.reshape(h, w)
+
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data)
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", crc)
+
+    (OUT / path).write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 3, 0, 0, 0))
+        + chunk(b"PLTE", colors.astype(np.uint8).tobytes())
+        + chunk(b"IDAT", zlib.compress(rows.tobytes(), 9))
+        + chunk(b"IEND", b""))
 
 
 # --- SVG --------------------------------------------------------------------

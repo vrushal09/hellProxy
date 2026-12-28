@@ -2,14 +2,25 @@
 
 PNGs are compared by pixel, because compression varies between versions.
 """
+import struct
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
-import numpy as np
-from PIL import Image
-
 import build
+
+
+def png(path):
+    """Return the PNG's chunks with the pixel data decompressed."""
+    data, pos, chunks = path.read_bytes(), 8, []
+    while pos < len(data):
+        size, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + size]
+        chunks.append((kind, zlib.decompress(body) if kind == b"IDAT" else body))
+        pos += size + 12
+    return chunks
+
 
 committed = build.OUT
 with tempfile.TemporaryDirectory() as tmp:
@@ -22,8 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if not old.exists():
             same = False
         elif new.suffix == ".png":
-            a, b = (np.array(Image.open(p).convert("RGB")) for p in (old, new))
-            same = a.shape == b.shape and (a == b).all()
+            same = png(old) == png(new)
         else:
             same = old.read_text("utf-8") == new.read_text("utf-8")
         print("ok   " if same else "STALE", name.as_posix())
