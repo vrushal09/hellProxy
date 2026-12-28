@@ -215,6 +215,7 @@
     if (state.attemptedPanels.has(panel)) return;
     state.attemptedPanels.add(panel);
     state.solving = true;
+    hellProxyStatus.set("oocl", "solving");
 
     const key = getPanelKey(panel, handle);
     state.lastAttemptKey = key;
@@ -250,6 +251,7 @@
       });
       console.info(LOG_PREFIX, "estimate", result);
       if (result.status !== "estimated") {
+        hellProxyStatus.set("oocl", "failed");
         return { skipped: true, result };
       }
 
@@ -261,9 +263,11 @@
       // Guard against the puzzle changing while the local model was running.
       if (!panel.isConnected || state.lastAttemptKey !== key) {
         state.attemptedPanels.delete(panel);
+        hellProxyStatus.set("oocl", "retrying");
         return { skipped: true, reason: "puzzle-changed" };
       }
 
+      hellProxyStatus.set("oocl", "checking");
       const dragPixels = await performDrag(handle, distance, limit, buildOoclDragPath);
       console.info(LOG_PREFIX, "dragged", {
         correction_degrees_ccw: result.correction_degrees_ccw,
@@ -272,6 +276,7 @@
       return { skipped: false, result, dragPixels };
     } catch (error) {
       console.warn(LOG_PREFIX, error?.message || error);
+      hellProxyStatus.set("oocl", "failed");
       return { skipped: true, error: error?.message || String(error) };
     } finally {
       state.solving = false;
@@ -294,8 +299,10 @@
     if (!data || data.source !== "hellproxy-oocl" || data.kind !== "check-response") return;
     const code = data.body && typeof data.body === "object" ? data.body.repCode : undefined;
     if (code === "0000") {
+      hellProxyStatus.set("oocl", "solved");
       console.info(LOG_PREFIX, "verification accepted");
     } else if (code !== undefined) {
+      hellProxyStatus.set("oocl", "failed");
       console.warn(LOG_PREFIX, "verification rejected", data.body);
     }
   });

@@ -196,6 +196,7 @@
     const anchor = document.querySelector("#anchor");
     if (!anchor) return false;
     clickElement(anchor);
+    hellProxyStatus.set("hcaptcha", "opening");
     return true;
   }
 
@@ -323,6 +324,7 @@
     const now = Date.now();
     if (now - lastRefreshAt < REFRESH_COOLDOWN_MS) return;
     lastRefreshAt = now;
+    hellProxyStatus.set("hcaptcha", "retrying");
     const reloadDelay = delayFrom(settings, "hcaptcha_reload_delay_time", DEFAULT_SETTINGS.hcaptcha_reload_delay_time);
     if (reloadDelay > 0) await sleep(reloadDelay);
     const refreshButton = document.querySelector(".refresh.button") || document.querySelector(".refresh");
@@ -336,6 +338,7 @@
     if (!cells[0]?.isConnected) return;
     const submit = document.querySelector(".button-submit");
     if (submit) clickElement(submit);
+    hellProxyStatus.set("hcaptcha", "checking");
   }
 
   async function solveClassify(settings, prompt, task) {
@@ -396,6 +399,7 @@
     }
     const submit = document.querySelector(".button-submit");
     if (submit) clickElement(submit);
+    hellProxyStatus.set("hcaptcha", "checking");
   }
 
   async function tick() {
@@ -405,6 +409,8 @@
 
     const promptExists = Boolean(document.querySelector("h2.prompt-text"));
     if (hasCheckboxFrame() && !promptExists) {
+      if (checkboxIsVisible()) hellProxyStatus.set("hcaptcha", "solved");
+      else if (!hellProxyStatus.state) hellProxyStatus.set("hcaptcha", "detected");
       if (settings.hcaptcha_auto_open !== false) await tryOpenCheckbox();
       return true;
     }
@@ -443,6 +449,7 @@
       return true;
     }
 
+    hellProxyStatus.set("hcaptcha", "solving");
     try {
       if (taskType === "MULTI_CHOICE") await solveMultiChoice(settings, prompt, task);
       else await solveClassify(settings, prompt, task);

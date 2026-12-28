@@ -409,6 +409,7 @@ if (grid === '3x3') {
   const box    = document.querySelector('.recaptcha-checkbox');
 
   if (!anchor && !box) return;
+  hellProxyStatus.set("recaptcha", "detected");
 
   T = new MutationObserver(muts => {
     let shouldMarkSolved = false;
@@ -432,6 +433,7 @@ if (grid === '3x3') {
     }
 
     if (shouldMarkSolved) {
+      hellProxyStatus.set("recaptcha", "solved");
       try {
         // No solvingid here: this is the anchor frame, which never generated one.
         // Background resolves the active solvingid for this tab by sender.tab.id.
@@ -487,7 +489,8 @@ if (grid === '3x3') {
 		await l(400), _({
 			action: "click",
 			selector: ".recaptcha-checkbox"
-		})
+		});
+		if (hellProxyStatus.state !== "solved") hellProxyStatus.set("recaptcha", "opening");
 	}
 
 	function ge(e, t) {
@@ -686,6 +689,7 @@ async function ke() {
       images: o0,            
       waitAfterSolve: a
     } = await Ce();
+    hellProxyStatus.set("recaptcha", "solving");
 
 
  			let isDyn33 = t === 1 && a;
@@ -783,6 +787,7 @@ async function ke() {
     
     if (!g || 'error' in g) {
       console.warn(`[recaptcha ERROR]`, 'api error', g);
+      hellProxyStatus.set("recaptcha", "retrying");
       await l(2000);
       continue;
     }
@@ -908,6 +913,7 @@ async function ke() {
       // the existing verify_delay pause. writeDone swallows its own errors.
       await Promise.all([writeDone, l(verifyDelay + jitter())]);
       _({ action: 'click', selector: '#recaptcha-verify-button' });
+      hellProxyStatus.set("recaptcha", "checking");
       if (isFinalVerifyButton()) {
         incStep(); 
       }

@@ -38,6 +38,10 @@
     return null;
   }
 
+  // The frame only exists when a Turnstile widget is on the page. Its result is
+  // not readable from here, so the status never goes past "checking".
+  hellProxyStatus.set("turnstile", "detected");
+
   function clickCheckbox() {
     if (!enabled || !enabledLoaded) return;
     const box = findCheckbox();
@@ -70,6 +74,7 @@
         box.dispatchEvent(new (isPointer ? PointerEvent : MouseEvent)(type, init));
       }
       if (typeof box.click === "function") box.click();
+      hellProxyStatus.set("turnstile", "checking");
     } catch {
       // ignore and wait for the next mutation
     }
