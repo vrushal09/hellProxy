@@ -36,7 +36,7 @@ The Manifest V3 extension lives in [`extension/`](extension/README.md). It has n
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | CAPTCHA | Types | Where it runs | Status |
 | :---: | --- | --- | --- | --- |
 | <img src="docs/logos/recaptcha.svg" alt="reCAPTCHA logo" width="37" align="absmiddle"> | **reCAPTCHA v2** | Checkbox, 3×3 grid, 3×3 grid with replacing tiles, 4×4 grid | On your device | Included |
-| <img src="docs/logos/hcaptcha.png" alt="hCaptcha logo" width="37" align="absmiddle"> | **hCaptcha** | Checkbox, image grid, multiple choice, click the object | On your device, with models downloaded per task | **Not working:** the model host is offline |
+| <img src="docs/logos/hcaptcha.png" alt="hCaptcha logo" width="37" align="absmiddle"> | **hCaptcha** | Checkbox, image grid, multiple choice | On your device, with models downloaded per task | Experimental |
 | <img src="docs/logos/cloudflare.svg" alt="Cloudflare logo" width="37" align="absmiddle"> | **Cloudflare Turnstile** | Visible checkbox | On your device | Experimental |
 
 ### reCAPTCHA v2
@@ -50,7 +50,7 @@ Two bundled ONNX models read the tiles, and no image leaves your browser. One ha
 
 ### hCaptcha
 
-The bundled hektCaptcha solver picks a model for each prompt and downloads it from `hekt-static.akmal.dev`. That address no longer exists (checked 28 December 2026), so hCaptcha challenges can't be solved until the models are hosted somewhere else. The checkbox is still clicked.
+Picks a small model for each prompt from a list of 487, such as cats, airplanes or bridges, and runs it on your device. Models are downloaded from the [hcaptcha-challenger](https://github.com/QIN2DIM/hcaptcha-challenger) release on GitHub when first needed, then cached. If no model matches the prompt, or the challenge asks you to click a spot on an image, it refreshes for a new one.
 
 ### Cloudflare Turnstile
 

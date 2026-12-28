@@ -30,7 +30,9 @@
     "*://*.google.com/recaptcha/*",
     "*://*.recaptcha.net/recaptcha/*",
     "*://*.hcaptcha.com/captcha/*",
-    "*://hekt-static.akmal.dev/*",
+    "https://github.com/*",
+    "https://release-assets.githubusercontent.com/*",
+    "https://objects.githubusercontent.com/*",
     "https://challenges.cloudflare.com/*",
     "*://*.oocl.com/*",
     "*://*.cargosmart.com/*"
@@ -121,7 +123,6 @@
         "libs/onnxruntime-web/*",
         "captcha/recaptcha_ai.js",
         "captcha/phash-browser.js",
-        "dist/*",
         "oocl/*"
       ],
       "matches": [

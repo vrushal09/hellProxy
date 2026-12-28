@@ -8,6 +8,8 @@
  *  - unified settings storage + stream broadcast for the reCAPTCHA script
  *  - Raptor-compatible RPC envelope (settings, tab, phash stub, diagnostics)
  *  - hCaptcha KV_GET / KV_SET compatibility
+ *  - lazy, cached downloads of the requested hCaptcha ONNX classifier from the
+ *    QIN2DIM GitHub release (only model assets; no user data is sent)
  *
  * No uploader, WebSocket, SQLite database, report endpoint, remote logging, or
  * backend server calls.
@@ -23,7 +25,7 @@ const DEFAULTS = Object.freeze({
   recaptcha_delay_dynamic_reveal: 850,
   recaptcha_delay_before_verify: 850,
 
-  // hCaptcha (hektCaptcha bundle: local MobileOne + hekt-static class models)
+  // hCaptcha (local QIN2DIM classifiers fetched on demand from GitHub Releases)
   hcaptcha_auto_open: true,
   hcaptcha_auto_solve: true,
   hcaptcha_click_delay_time: 300,
@@ -158,6 +160,84 @@ function kvKey(label, sender) {
 }
 
 // ---------------------------------------------------------------------------
+// hCaptcha classifier downloads
+// ---------------------------------------------------------------------------
+
+const HCAPTCHA_MODEL_URL_PREFIX =
+  "https://github.com/QIN2DIM/hcaptcha-challenger/releases/download/model/";
+const HCAPTCHA_MODEL_CACHE = "hellproxy-hcaptcha-models-v1";
+const HCAPTCHA_MODEL_NAME = /^[a-z0-9_]{1,120}\.onnx$/;
+const hcaptchaModelPromises = new Map();
+
+function bytesToBase64(bytes) {
+  const chunkSize = 0x8000;
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function readCachedHcaptchaModel(url) {
+  try {
+    if (typeof caches === "undefined") return null;
+    const cache = await caches.open(HCAPTCHA_MODEL_CACHE);
+    const hit = await cache.match(url);
+    if (!hit) return null;
+    const bytes = new Uint8Array(await hit.arrayBuffer());
+    return bytes.byteLength >= 1024 ? bytes : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeCachedHcaptchaModel(url, bytes) {
+  try {
+    if (typeof caches === "undefined") return;
+    const cache = await caches.open(HCAPTCHA_MODEL_CACHE);
+    await cache.put(
+      url,
+      new Response(bytes.slice(), {
+        headers: {
+          "content-type": "application/octet-stream",
+          "content-length": String(bytes.byteLength),
+        },
+      }),
+    );
+  } catch {
+    // Caching is an optimization; a download failure still returns the model.
+  }
+}
+
+async function fetchHcaptchaModelBase64(filename) {
+  if (typeof filename !== "string" || !HCAPTCHA_MODEL_NAME.test(filename)) {
+    throw new Error("Invalid hCaptcha model filename.");
+  }
+  const url = `${HCAPTCHA_MODEL_URL_PREFIX}${filename}`;
+  let pending = hcaptchaModelPromises.get(filename);
+  if (!pending) {
+    pending = (async () => {
+      let bytes = await readCachedHcaptchaModel(url);
+      if (!bytes) {
+        const response = await fetch(url, { credentials: "omit", cache: "no-store" });
+        if (!response.ok) throw new Error(`Model download failed (HTTP ${response.status}).`);
+        bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.byteLength < 1024 || bytes.byteLength > 5 * 1024 * 1024) {
+          throw new Error(`Unexpected hCaptcha model size (${bytes.byteLength} bytes).`);
+        }
+        await writeCachedHcaptchaModel(url, bytes);
+      }
+      return bytesToBase64(bytes);
+    })().catch((error) => {
+      hcaptchaModelPromises.delete(filename);
+      throw error;
+    });
+    hcaptchaModelPromises.set(filename, pending);
+  }
+  return pending;
+}
+
+// ---------------------------------------------------------------------------
 // Messages
 // ---------------------------------------------------------------------------
 
@@ -182,6 +262,11 @@ async function handleRuntimeMessage(message, sender) {
       return getSettings();
     case "hellproxy:updateSettings":
       return updateSettings(message.patch || {});
+    case "hellproxy:getHcaptchaModel": {
+      const filename = message.filename;
+      const base64 = await fetchHcaptchaModelBase64(filename);
+      return { ok: true, filename, base64 };
+    }
     default:
       return undefined;
   }

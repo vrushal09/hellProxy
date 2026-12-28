@@ -6,9 +6,6 @@ venv/
 # Build output
 dist/
 build/
-# The hCaptcha bundle loads its ONNX Runtime WASM files from extension/dist.
-!extension/dist/
-!extension/dist/**
 __pycache__/
 *.py[cod]
 
