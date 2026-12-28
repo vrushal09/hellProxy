@@ -7,6 +7,7 @@
 """
 import struct
 import zlib
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -165,20 +166,25 @@ def sdf(p):
     return d
 
 
-def hero(n):
+@cache
+def hero(n, yaw=-0.38):
     """Return an n x n luminance map in 0..1; NaN is empty space."""
     s = np.linspace(-1.34, 1.34, n)
     px, py = np.meshgrid(s, -s + 0.07)
-    a, b = -0.38, 0.14
+    a, b = yaw, 0.14
     ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     rx = np.array([[1, 0, 0], [0, np.cos(b), -np.sin(b)], [0, np.sin(b), np.cos(b)]])
     rot = rx @ ry
-    p = np.stack([px, py, np.full_like(px, 3.0)], -1) @ rot
+    p = (np.stack([px, py, np.full_like(px, 3.0)], -1) @ rot).reshape(-1, 3)
     ray = np.array([0, 0, -1.0]) @ rot
+    going = np.arange(len(p))
     for _ in range(90):
-        d = sdf(p)
-        p = p + ray * np.clip(d, -1, 1)[..., None] * 0.85
-    hit = sdf(p) < 0.02
+        d = sdf(p[going])
+        p[going] += ray * np.clip(d, -1, 1)[:, None] * 0.85
+        # Drop the rays that have landed, or passed the mark and missed.
+        going = going[(abs(d) > 1e-7) & (p[going] @ ray < 3)]
+    hit = np.flatnonzero(sdf(p) < 0.02)
+    p = p[hit]
     e = 0.004
     nrm = np.stack([sdf(p + e * np.eye(3)[i]) - sdf(p - e * np.eye(3)[i])
                     for i in range(3)], -1)
@@ -188,13 +194,15 @@ def hero(n):
     lum = 0.14 + 0.80 * np.clip(nrm @ light, 0, 1) ** 1.25
     lum += 0.16 * (p[..., 1] - p[..., 0] * 0.6)  # falloff, so flat faces shade
     lum = np.clip(lum, 0.06, 1)
-    return np.where(hit, lum, np.nan)
+    out = np.full(n * n, np.nan)
+    out[hit] = lum
+    return out.reshape(n, n)
 
 
-def captcha(tile=36, gap=2):
+def captcha(tile, gap, insets, yaw):
     """The hero cut into a 3x3 CAPTCHA: select all squares with horns."""
     n = tile * 3 + gap * 2
-    lum = hero(n)
+    lum = hero(n, yaw)
     b = bayer(n, n, 4)
     img = np.empty((n, n, 3), np.uint8)
     img[:] = rgb(INK)
@@ -205,12 +213,12 @@ def captcha(tile=36, gap=2):
     for r in range(3):
         for c in range(3):
             y, x = r * (tile + gap), c * (tile + gap)
-            i = 3 if (r, c) in SOLVED else 0
+            i = insets.get((r, c), 0)
             mask[y + i:y + tile - i, x + i:x + tile - i] = True
     return img, mask
 
 
-SOLVED = {(0, 0), (0, 2)}
+SOLVED = ((0, 0), (0, 2))
 BADGE = bitmap("""
 ..XXXXXXX..
 .XXXXXXXXX.
@@ -226,16 +234,30 @@ XXXX.XXXXXX
 """)
 
 
-def place_captcha(img, x, y, tile=36, gap=2):
-    art, mask = captcha(tile, gap)
+# A tile's inset and its badge's radius while it is being picked, frame by frame.
+PICK = ((0, 0), (1, 0), (3, 2), (5, 4), (4, 7), (3, 8))
+
+
+def picked(frame, on):
+    """How far a tile is through PICK. It is let go at frame 30 and picked again at `on`."""
+    if frame < on:
+        return max(0, min(5, 35 - frame))
+    return min(5, frame - on)
+
+
+def place_captcha(img, x, y, tile=36, gap=2, steps=(5, 5), yaw=-0.38):
+    state = {at: PICK[step] for at, step in zip(SOLVED, steps)}
+    art, mask = captcha(tile, gap, {at: inset for at, (inset, _) in state.items()}, yaw)
     n = art.shape[0]
     img[y:y + n, x:x + n][mask] = art[mask]
-    for r, c in SOLVED:
+    away = np.hypot(*(np.mgrid[0:11, 0:11] - 5))
+    for (r, c), (_, radius) in state.items():
         by, bx = y + r * (tile + gap) - 1, x + c * (tile + gap) - 1
         if c == 0:  # keep badges on the inner corners, clear of the horn tips
             bx += tile - 9
-        stamp(img, np.ones((9, 9), bool), bx + 1, by + 1, INK)
-        stamp(img, BADGE, bx, by, ASH)
+        disc = (away < radius) & (BADGE | (away < 5))
+        stamp(img, disc, bx, by, INK)
+        stamp(img, disc & BADGE, bx, by, ASH)
 
 
 def canvas(h, w, reach=0.5, turn=None):
@@ -382,16 +404,22 @@ def main():
     stamp(front, scale(word, 3), 28, 34, INK)
     stamp(front, small("open-source captcha solver"), 29, 87, INK)
     stamp(front, small("by mehta vrushal"), 29, 100, INK)
-    place_captcha(front, 360, 9)
+    img = canvas(130, 500)
     solid = front.any(-1, keepdims=True)
-    save(np.where(solid, front, canvas(130, 500)), "banner/banner.png", 4)
+    img = np.where(solid, front, img)
+    place_captcha(img, 360, 9)
+    save(img, "banner/banner.png", 4)
 
-    # The same banner with burning flames, a 7 second loop
+    # The same banner in motion, a 7 second loop: the flames burn, the mark sways
+    # and the CAPTCHA is solved again
     frames = []
     for i in range(FRAMES):
         img = canvas(130, 500, turn=i / FRAMES)
         img[embers(130, 500, i, FRAMES)] = rgb(ASH)
-        frames.append(np.where(solid, front, img))
+        img = np.where(solid, front, img)
+        sway = round(0.3 * np.sin(2 * np.pi * i / FRAMES), 6)
+        place_captcha(img, 360, 9, steps=(picked(i, 46), picked(i, 58)), yaw=sway - 0.38)
+        frames.append(img)
     save_gif(frames, "banner/banner.gif", 4, 8)
 
     # Social preview, 1280 x 640
