@@ -209,6 +209,6 @@ To retry after fixing a setting, choose **Re-run failed jobs** on the workflow r
 [prohibited]: https://developer.chrome.com/docs/webstore/program-policies/malicious-and-prohibited
 [mv3]: https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements
 [dashboard]: https://chrome.google.com/webstore/devconsole
-[releases]: https://github.com/vrushal09/hellProxy/releases/latest
+[releases]: https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest
 [cloud]: https://console.cloud.google.com/
 [accounts]: https://console.cloud.google.com/iam-admin/serviceaccounts

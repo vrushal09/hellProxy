@@ -14,6 +14,6 @@
 
 ## Reporting
 
-[Report it privately](https://github.com/vrushal09/hellProxy/security/advisories/new) with "Conduct" in the title, or use GitHub's "Report content" option.
+[Report it privately](https://github.com/vrushal09/hellProxy-captcha-solver/security/advisories/new) with "Conduct" in the title, or use GitHub's "Report content" option.
 
 The maintainer, [Mehta Vrushal](https://github.com/vrushal09), reviews each report, keeps the reporter private, and may edit or remove content, warn, or block.
