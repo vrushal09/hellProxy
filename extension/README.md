@@ -142,7 +142,7 @@ extension/
   or canvas layout, the fallback circle search is approximate. Confidence
   scores are heuristics, not calibrated probabilities. The website's own
   response remains the only verification.
-- The Turnstile helper is experimental. It searches the frame's regular DOM,
+- The Turnstile helper searches the frame's regular DOM,
   not shadow roots, so it may not find the checkbox. It only clicks;
   challenges that require an interactive puzzle or site-specific token are not
   bypassed.

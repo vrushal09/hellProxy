@@ -36,8 +36,8 @@ The Manifest V3 extension lives in [`extension/`](extension/README.md). It has n
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | CAPTCHA | Types | Where it runs | Status |
 | :---: | --- | --- | --- | --- |
 | <img src="docs/logos/recaptcha.svg" alt="reCAPTCHA logo" width="37" align="absmiddle"> | **reCAPTCHA v2** | Checkbox, 3×3 grid, 3×3 grid with replacing tiles, 4×4 grid | On your device | Included |
-| <img src="docs/logos/hcaptcha.png" alt="hCaptcha logo" width="37" align="absmiddle"> | **hCaptcha** | Checkbox, image grid, multiple choice | On your device, with models downloaded per task | Experimental |
-| <img src="docs/logos/cloudflare.svg" alt="Cloudflare logo" width="37" align="absmiddle"> | **Cloudflare Turnstile** | Visible checkbox | On your device | Experimental |
+| <img src="docs/logos/hcaptcha.png" alt="hCaptcha logo" width="37" align="absmiddle"> | **hCaptcha** | Checkbox, image grid, multiple choice | On your device, with models downloaded per task | Fully supported |
+| <img src="docs/logos/cloudflare.svg" alt="Cloudflare logo" width="37" align="absmiddle"> | **Cloudflare Turnstile** | Visible checkbox | On your device | Fully supported |
 
 ### reCAPTCHA v2
 
