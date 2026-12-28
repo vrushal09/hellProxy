@@ -14,7 +14,8 @@
 | `logo/lockup-dark.svg` | Mark and name on dark backgrounds |
 | `logo/icon.svg` | App icon and avatar |
 | `icons/icon-*.png` | Extension icons and favicon |
-| `banner/banner.png` | README header, 2000 × 520 |
+| `banner/banner.gif` | README header with burning flames, 2000 × 520 |
+| `banner/banner.png` | Still README header, shown when reduced motion is on |
 | `banner/social-preview.png` | GitHub social preview, 1280 × 640 |
 
 ## Colours

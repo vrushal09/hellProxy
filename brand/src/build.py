@@ -18,6 +18,8 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
+FRAMES = 88  # of the animated banner
+
 # --- Mark: a lowercase h that grew horns ------------------------------------
 MARK = """
 X...............
@@ -110,14 +112,35 @@ def bayer(h, w, n=8):
     return np.tile(m, (h // n + 1, w // n + 1))[:h, :w]
 
 
-def flames(h, w, reach):
-    """Dithered fire tongues licking up from the bottom edge."""
+def flames(h, w, reach, turn=None):
+    """Dithered fire tongues licking up from the bottom edge.
+
+    `turn` is the position in the animation loop, 0..1. Every part moves by whole
+    cycles per loop, so the last frame runs into the first.
+    """
+    a = 2 * np.pi * (turn or 0)
     y, x = np.mgrid[0:h, 0:w].astype(float)
     p = x / 500 * 2 * np.pi
-    top = (0.5 + 0.22 * np.sin(5 * p + 1) + 0.16 * np.sin(11 * p + 4)
-           + 0.12 * np.sin(17 * p + 2))
+    top = (0.5 + 0.22 * np.sin(5 * p + 1 + a) + 0.16 * np.sin(11 * p + 4 + a)
+           + 0.12 * np.sin(17 * p + 2 - 2 * a))
     depth = (y - (h - reach * h * (0.45 + top))) / (h * 0.42)
+    if turn is not None:  # bands of heat climb through the flames
+        heat = 0.12 * np.sin(y / 5 + 4 * a + 2 * np.sin(x / 9))
+        depth += heat * np.clip(depth * 4, 0, 1)
     return np.clip(depth, 0, 1) > bayer(h, w)
+
+
+def embers(h, w, frame, frames):
+    """Sparks that rise, sway and blink out, as in the website's footer."""
+    out = np.zeros((h, w), bool)
+    turn = frame / frames
+    for n in range(w // 16):
+        life = (turn * (1 + n % 2) + n * 0.37) % 1
+        x = round(n * 61.8 % w + 3 * np.sin(4 * np.pi * turn + n))
+        y = round(h * 0.85 * (1 - life))
+        if 0 <= x < w and (life < 0.7 or (frame // 2 + n) % 2):
+            out[y, x] = True
+    return out
 
 
 # --- Hero: the mark modelled as a solid, ray-marched and dithered -----------
@@ -215,10 +238,10 @@ def place_captcha(img, x, y, tile=36, gap=2):
         stamp(img, BADGE, bx, by, ASH)
 
 
-def canvas(h, w, reach=0.5):
+def canvas(h, w, reach=0.5, turn=None):
     img = np.empty((h, w, 3), np.uint8)
     img[:] = rgb(STYX)
-    img[flames(h, w, reach)] = rgb(DEPTHS)
+    img[flames(h, w, reach, turn)] = rgb(DEPTHS)
     return img
 
 
@@ -240,6 +263,71 @@ def save(img, path, n=1):
         + chunk(b"PLTE", colors.astype(np.uint8).tobytes())
         + chunk(b"IDAT", zlib.compress(rows.tobytes(), 9))
         + chunk(b"IEND", b""))
+
+
+def lzw(pixels, bits):
+    """GIF's variable-width LZW, returned as length-prefixed blocks."""
+    clear = 1 << bits
+    out, acc, used = bytearray(), clear, bits + 1
+    table, code, width = {}, clear + 2, bits + 1
+    prev = pixels[0]
+    for px in pixels[1:]:
+        key = prev << 8 | px
+        if key in table:
+            prev = table[key]
+            continue
+        acc |= prev << used
+        used += width
+        if code < 4096:
+            table[key] = code
+            if code == 1 << width:
+                width += 1
+            code += 1
+        else:
+            acc |= clear << used
+            used += width
+            table, code, width = {}, clear + 2, bits + 1
+        while used >= 8:
+            out.append(acc & 255)
+            acc >>= 8
+            used -= 8
+        prev = px
+    acc |= prev << used
+    used += width
+    if code == 1 << width and width < 12:
+        width += 1
+    acc |= (clear + 1) << used
+    used += width
+    out += acc.to_bytes((used + 7) // 8, "little")
+    blocks = (out[i:i + 255] for i in range(0, len(out), 255))
+    return b"".join(bytes([len(b)]) + b for b in blocks) + b"\0"
+
+
+def save_gif(frames, path, n, delay):
+    """Write a looping GIF. `delay` is in hundredths of a second."""
+    h, w = (size * n for size in frames[0].shape[:2])
+    palette = [rgb(c) for c in (STYX, DEPTHS, INK, ASH)]
+    bits, clear = 3, len(palette)  # the index after the colours is transparent
+    table = b"".join(c.tobytes() for c in palette).ljust(3 << bits, b"\0")
+    data = [b"GIF89a", struct.pack("<HHBBB", w, h, 0xF0 | bits - 1, 0, 0), table,
+            b"!\xff\x0bNETSCAPE2.0\x03\x01\0\0\0"]
+    last = None
+    for img in frames:
+        index = np.zeros(img.shape[:2], np.uint8)
+        for i, c in enumerate(palette):
+            index[(img == c).all(-1)] = i
+        part, x, y = index, 0, 0
+        if last is not None:  # keep only what changed since the last frame
+            ys, xs = np.nonzero(index != last)
+            y, x = ys.min(), xs.min()
+            area = np.s_[y:ys.max() + 1, x:xs.max() + 1]
+            part = np.where(index == last, clear, index)[area]
+        last = index
+        part = scale(part.astype(np.uint8), n)
+        data += [struct.pack("<BBBBHBB", 0x21, 0xF9, 4, 5, delay, clear, 0),
+                 struct.pack("<BHHHHBB", 0x2C, x * n, y * n, part.shape[1], part.shape[0], 0, bits),
+                 lzw(part.tobytes(), bits)]
+    (OUT / path).write_bytes(b"".join(data) + b";")
 
 
 # --- SVG --------------------------------------------------------------------
@@ -290,12 +378,21 @@ def main():
         save(img, f"icons/icon-{size}.png")
 
     # README banner, 2000 x 520
-    img = canvas(130, 500)
-    stamp(img, scale(word, 3), 28, 34, INK)
-    stamp(img, small("open-source captcha solver"), 29, 87, INK)
-    stamp(img, small("by mehta vrushal"), 29, 100, INK)
-    place_captcha(img, 360, 9)
-    save(img, "banner/banner.png", 4)
+    front = np.zeros((130, 500, 3), np.uint8)
+    stamp(front, scale(word, 3), 28, 34, INK)
+    stamp(front, small("open-source captcha solver"), 29, 87, INK)
+    stamp(front, small("by mehta vrushal"), 29, 100, INK)
+    place_captcha(front, 360, 9)
+    solid = front.any(-1, keepdims=True)
+    save(np.where(solid, front, canvas(130, 500)), "banner/banner.png", 4)
+
+    # The same banner with burning flames, a 7 second loop
+    frames = []
+    for i in range(FRAMES):
+        img = canvas(130, 500, turn=i / FRAMES)
+        img[embers(130, 500, i, FRAMES)] = rgb(ASH)
+        frames.append(np.where(solid, front, img))
+    save_gif(frames, "banner/banner.gif", 4, 8)
 
     # Social preview, 1280 x 640
     img = canvas(160, 320)

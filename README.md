@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="brand/banner/banner.png" alt="hellProxy, an open-source CAPTCHA solver by Mehta Vrushal" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner/banner.png">
+    <img src="brand/banner/banner.gif" alt="hellProxy, an open-source CAPTCHA solver by Mehta Vrushal" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">hellProxy: open-source CAPTCHA solver extension</h1>
