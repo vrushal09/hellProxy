@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output
+dist/
+build/
+__pycache__/
+*.py[cod]
+
+# Extension packages and signing keys
+*.crx
+*.pem
+*.zip
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs, editors, OS
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
