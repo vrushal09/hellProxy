@@ -27,7 +27,7 @@ hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recogni
 
 ## Why hellProxy
 
-- **100% local processing.** Every CAPTCHA is solved in your browser, on your own device. Your CAPTCHA images are never sent to a solving service.
+- **100% local processing.** All solving happens in your browser, on your own device. Your CAPTCHA images are never sent to a solving service.
 - **Zero recurring costs.** No subscription, credits or fee per CAPTCHA, however many you solve. There is no API key to buy and no server to run.
 
 The reCAPTCHA models come with the extension. The hCaptcha solver downloads each model from GitHub the first time it needs it, for free, then runs it on your device.
