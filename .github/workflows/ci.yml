@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  # Every push to main is checked; only a pull request's older run is cancelled.
+  group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# `check` and `audit` are required to merge into main. Keep these job names.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - name: Brand assets match their source
+        run: |
+          pip install -r brand/src/requirements.txt
+          python brand/src/check.py
+      - name: Lint, build and test the extension and server
+        run: |
+          for dir in extension server; do
+            if [ ! -f "$dir/package.json" ]; then
+              echo "$dir: no package.json yet, skipped"
+              continue
+            fi
+            (cd "$dir" && npm ci && npm run lint --if-present && npm run build --if-present && npm run test --if-present)
+          done
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 24 }
+      - name: Python dependency vulnerabilities
+        run: |
+          pip install pip-audit==2.10.1
+          git ls-files '*requirements*.txt' | while read -r file; do pip-audit -r "$file"; done
+      - name: npm dependency vulnerabilities (high+)
+        run: |
+          for dir in extension server; do
+            if [ ! -f "$dir/package.json" ]; then
+              echo "$dir: no package.json yet, skipped"
+              continue
+            fi
+            (cd "$dir" && npm ci --ignore-scripts && npm audit --omit=dev --audit-level=high)
+          done

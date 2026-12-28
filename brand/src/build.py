@@ -1,6 +1,6 @@
 """Generate every hellProxy brand asset.
 
-    pip install numpy pillow
+    pip install -r brand/src/requirements.txt
     python brand/src/build.py
 
 (c) 2026 Mehta Vrushal

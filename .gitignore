@@ -25,3 +25,8 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Credentials
+*.key
+service-account*.json
+*-adminsdk-*.json

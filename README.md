@@ -34,7 +34,11 @@ git clone https://github.com/vrushal09/hellProxy.git
 
 ## Contributing
 
-Ideas, issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas, issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Found a vulnerability? Report it privately, not as a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Responsible use
 

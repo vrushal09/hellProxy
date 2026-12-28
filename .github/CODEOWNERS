@@ -1,0 +1,12 @@
+# Changes to these need the owner's approval: they decide what runs in CI,
+# what ships to users, and the terms the project is released under.
+/.github/                        @vrushal09
+/LICENSE                         @vrushal09
+/SECURITY.md                     @vrushal09
+/brand/src/                      @vrushal09
+**/package.json                  @vrushal09
+**/package-lock.json             @vrushal09
+**/requirements*.txt             @vrushal09
+**/pyproject.toml                @vrushal09
+**/manifest.json                 @vrushal09
+**/Dockerfile                    @vrushal09

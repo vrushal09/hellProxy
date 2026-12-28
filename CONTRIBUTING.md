@@ -5,6 +5,9 @@ Thanks for helping with hellProxy.
 1. For anything bigger than a small fix, open an issue first so we can agree on the approach.
 2. Fork the repo and branch from `main`.
 3. Keep each pull request to one change, and say what it does and how you tested it.
+4. `main` is protected: the `check` and `audit` jobs must pass before a merge, and files in [CODEOWNERS](.github/CODEOWNERS) need the maintainer's approval.
+
+Report security problems [privately](SECURITY.md), never in an issue.
 
 | Folder | What goes there |
 | --- | --- |
