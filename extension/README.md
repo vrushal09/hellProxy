@@ -3,7 +3,8 @@
 The merged Chrome extension (Manifest V3) for the solvers created in the local
 `cifficap` collections.
 
-It is intentionally **icon-only**: there is no popup or settings panel. Once
+It has no settings panel. Clicking the toolbar icon opens a small status popup
+(see [Status popup](#status-popup)). Once
 installed, every solver is enabled by default and runs automatically when its
 widget/frame is detected. A future backend is not required; the `server/`
 folder is intentionally empty for now.
@@ -14,6 +15,19 @@ folder is intentionally empty for now.
 | **hCaptcha** | `hcaptcha.js`, `models/hcaptcha-models.mjs`, `background.js`, `libs/onnxruntime-web/*` | Auto-opens the checkbox and solves image grid and multiple choice challenges with WASM ONNX inference. The background worker downloads the classifier for each prompt from the `QIN2DIM/hcaptcha-challenger` GitHub release and caches it. A copy in `models/hcaptcha-local/` takes precedence. |
 | **OOCL / CargoSmart rotation puzzle** | `oocl/oocl-solver.mjs`, `oocl/oocl-logo-mask.png`, `content/oocl.js`, `content/oocl-bridge.js` | Browser port of the local OpenCV/NumPy engine from `ciffitrack`. Composites the widget canvases, reads the disk geometry from the overlay canvas alpha, estimates the rotation by polar FFT correlation against the logo mask, and drags the slider along a human-like path. Refuses to drag when `status` is `needs_review`. |
 | **Cloudflare Turnstile helper** | `content/turnstile.js` | Clicks a visible Turnstile checkbox inside `challenges.cloudflare.com` frames. It waits for the site's own token and never fabricates one. |
+
+## Status popup
+
+`popup/` shows what the solver is doing on the active tab: waiting for a
+captcha, captcha detected (with its name and logo), solving, checking the
+answer, trying another one, solved, or couldn't solve it. It only displays
+status and has no controls.
+
+Each captcha frame keeps its own status in memory (`content/status.js`) and
+answers only while the popup is open. Nothing is stored, and no extra permission
+is needed. Turnstile and invisible captchas don't expose their result to the
+extension, so they stop at "Checking answer" (or "detected" if no checkbox is
+found).
 
 ## Challenge types
 
@@ -83,8 +97,8 @@ worker on install/startup:
 - Removed the hash-cache dependency (`phash::lookup` returns `{}` and the local
   ONNX model answers instead); diagnostic `caplog::*` / `capimg::*` RPCs are
   acknowledged without storing images or logs.
-- Removed the popup UI and popup-only Gemini OCR/slider helpers so the extension
-  is purely automatic and icon-only.
+- Removed the settings popup and its Gemini OCR/slider helpers so the extension
+  is purely automatic. The current popup only shows status.
 - Replaced hektCaptcha's hCaptcha script, whose model host went offline, with
   our own. Its separate reCAPTCHA bundle (`recaptcha.js` / `recaptcha-visibility.js`) is omitted so
   it cannot compete with the local Raptor reCAPTCHA solver.
@@ -105,7 +119,8 @@ extension/
   libs/onnxruntime-web/   ONNX Runtime Web for reCAPTCHA and hCaptcha
   dist/                   ONNX Runtime WASM from the old hCaptcha build (unused)
   oocl/                   JS puzzle engine + logo mask
-  content/                OOCL and Turnstile content scripts
+  content/                OOCL and Turnstile content scripts, shared solver status
+  popup/                  toolbar status popup
 ```
 
 ## Permissions

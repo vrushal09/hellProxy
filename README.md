@@ -19,7 +19,7 @@
 
 ```
 hellProxy/
-├── extension/   Icon-only Manifest V3 extension (runs automatically)
+├── extension/   Manifest V3 extension (runs automatically)
 ├── server/      Intentionally empty for now
 ├── scripts/     Release packaging script
 ├── docs/        Provider logos used in this README
@@ -29,7 +29,7 @@ hellProxy/
 
 ## Browser extension
 
-The Manifest V3 extension lives in [`extension/`](extension/README.md). It has no popup or settings, just the toolbar icon. Every solver is on by default and starts when its CAPTCHA appears. There is no backend, API key or `.env` file to set up.
+The Manifest V3 extension lives in [`extension/`](extension/README.md). It has no settings. Click the toolbar icon for a small popup that shows the current status. Every solver is on by default and starts when its CAPTCHA appears. There is no backend, API key or `.env` file to set up.
 
 ## Supported CAPTCHAs
 

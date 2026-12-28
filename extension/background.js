@@ -1,7 +1,7 @@
 /*
  * hellProxy background service worker.
  *
- * The extension is icon-only: no popup and no settings UI. Defaults are seeded
+ * There is no settings UI; the popup only shows solver status. Defaults are seeded
  * on install/startup and every solver runs automatically when its widget is
  * detected. This worker only provides the local compatibility RPCs required by
  * the bundled solvers:

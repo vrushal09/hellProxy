@@ -12,6 +12,7 @@
   },
   "action": {
     "default_title": "hellProxy",
+    "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
@@ -65,6 +66,7 @@
         "*://*.recaptcha.net/recaptcha/*"
       ],
       "js": [
+        "content/status.js",
         "eventhook.js",
         "captcha/recaptcha.js"
       ],
@@ -76,6 +78,7 @@
         "*://*.hcaptcha.com/captcha/*"
       ],
       "js": [
+        "content/status.js",
         "hcaptcha.js"
       ],
       "run_at": "document_end",
@@ -100,6 +103,7 @@
         "*://*.cargosmart.com/*"
       ],
       "js": [
+        "content/status.js",
         "content/oocl.js"
       ],
       "run_at": "document_idle",
@@ -110,6 +114,7 @@
         "https://challenges.cloudflare.com/*"
       ],
       "js": [
+        "content/status.js",
         "content/turnstile.js"
       ],
       "run_at": "document_idle",

@@ -1,0 +1,234 @@
+:root {
+  --styx: #a584ff;
+  --depths: #8e68f5;
+  --ink: #10071f;
+  --ash: #f7f2ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  width: 336px;
+  background: var(--styx);
+  color: var(--ink);
+  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 76px;
+  padding: 0 16px 0 14px;
+  overflow: hidden;
+}
+
+/* Depths dither rising from the bottom edge, as on the banner. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8px 0 0;
+  background: repeating-conic-gradient(var(--depths) 0 25%, transparent 0 50%) 0 0 / 4px 4px;
+  mask-image: linear-gradient(to top, #000, transparent 75%);
+  animation: drift 1.6s steps(2) infinite;
+}
+
+.card > * {
+  position: relative;
+}
+
+/* Provider logo */
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--ash);
+  transition: background-color 200ms;
+}
+
+.badge img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+[data-state="waiting"] .badge {
+  background: transparent;
+}
+
+[data-state="waiting"] .badge img {
+  width: 32px;
+  height: 30px;
+}
+
+/* Text */
+.copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* Logo and text leave upwards, then the new ones rise into place. */
+.badge img,
+.title,
+.note {
+  transition: opacity 140ms ease-in, transform 140ms ease-in;
+}
+
+.leaving .swap {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.entering .swap {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: none;
+}
+
+/* 3x3 captcha grid */
+.grid {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  gap: 2px;
+}
+
+.grid i {
+  height: 10px;
+  background: var(--ink);
+  opacity: 0.22;
+  transition: opacity 200ms, transform 240ms steps(4);
+}
+
+.grid img {
+  position: absolute;
+  inset: 2px 1px;
+  width: 32px;
+  height: 30px;
+  opacity: 0;
+}
+
+[data-state="waiting"] .grid i:nth-child(5) {
+  animation: blink 1.6s steps(1) infinite;
+}
+
+[data-state="detected"] .grid i {
+  animation: flash 320ms steps(1) 2 forwards;
+}
+
+[data-state="solving"] .grid i {
+  animation: chase 960ms linear infinite;
+  animation-delay: calc(var(--step) * 120ms - 960ms);
+}
+
+[data-state="checking"] .grid i {
+  animation: chase 900ms linear infinite;
+  animation-delay: calc(var(--row) * 150ms - 900ms);
+}
+
+[data-state="retrying"] .grid i {
+  animation: chase 960ms linear infinite reverse;
+  animation-delay: calc(var(--step) * 120ms - 960ms);
+}
+
+/* The chase runs clockwise round the edge; the middle cell stays lit. */
+.grid i:nth-child(1) { --step: 0; --row: 0; }
+.grid i:nth-child(2) { --step: 1; --row: 0; }
+.grid i:nth-child(3) { --step: 2; --row: 0; }
+.grid i:nth-child(4) { --step: 7; --row: 1; }
+.grid i:nth-child(5) { --step: 0; --row: 1; }
+.grid i:nth-child(6) { --step: 3; --row: 1; }
+.grid i:nth-child(7) { --step: 6; --row: 2; }
+.grid i:nth-child(8) { --step: 5; --row: 2; }
+.grid i:nth-child(9) { --step: 4; --row: 2; }
+
+[data-state="solving"] .grid i:nth-child(5),
+[data-state="retrying"] .grid i:nth-child(5) {
+  animation: none;
+  opacity: 1;
+}
+
+/* Failed: the diagonals form a cross. */
+[data-state="failed"] .grid i:nth-child(2n + 1) {
+  opacity: 1;
+}
+
+/* Solved: the grid collapses and the horned checkbox takes its place. */
+[data-state="solved"] .grid i {
+  opacity: 0;
+  transform: scale(0);
+}
+
+[data-state="solved"] .grid img {
+  animation: rise 360ms 160ms steps(6) forwards;
+}
+
+[data-state="solved"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ash);
+  opacity: 0;
+  animation: glow 520ms ease-out;
+}
+
+@keyframes drift {
+  to { transform: translateX(-8px); }
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.22; }
+}
+
+@keyframes flash {
+  0% { opacity: 1; }
+  50% { opacity: 0.22; }
+  100% { opacity: 1; }
+}
+
+@keyframes chase {
+  0% { opacity: 1; }
+  60%, 100% { opacity: 0.22; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes glow {
+  from { opacity: 0.7; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
