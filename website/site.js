@@ -1,14 +1,36 @@
-// Pointing at a label opens the stack above that layer.
-const layers = [...document.querySelectorAll(".layer")];
-const labels = [...document.querySelectorAll(".layers li")];
+// Light and dark mode: follows the system until the visitor picks one.
+const root = document.documentElement;
+const themeButton = document.querySelector(".theme");
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0D0C0F" : "#FAFAFA";
+  hellArt.redraw();
+}
+function savedTheme() {
+  try { return localStorage.getItem("theme"); } catch { return null; }
+}
+setTheme(root.dataset.theme);
+themeButton.addEventListener("click", () => {
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", theme); } catch {}
+  setTheme(theme);
+});
+systemDark.addEventListener("change", () => {
+  if (!savedTheme()) setTheme(systemDark.matches ? "dark" : "light");
+});
+
+// Pointing at a label opens the stack above that layer.
+const labels = [...document.querySelectorAll(".layers li")];
 function highlight(id) {
-  for (const el of [...layers, ...labels]) el.classList.toggle("on", el.dataset.layer === id);
-  for (const el of layers) el.classList.toggle("up", Number(el.dataset.layer) < Number(id));
+  for (const label of labels) label.classList.toggle("on", label.dataset.layer === String(id));
+  hellArt.select(id);
 }
 for (const label of labels) {
-  label.addEventListener("pointerenter", () => highlight(label.dataset.layer));
-  label.addEventListener("pointerleave", () => highlight("0"));
+  label.addEventListener("pointerenter", () => highlight(Number(label.dataset.layer)));
+  label.addEventListener("pointerleave", () => highlight(0));
 }
 
 // The popup preview follows the open step, using the extension's own wording.
