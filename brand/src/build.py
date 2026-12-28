@@ -12,10 +12,10 @@ from PIL import Image
 
 OUT = Path(__file__).resolve().parent.parent
 
-INK = "#171203"
-BRIMSTONE = "#FFC917"
-EMBER = "#F2AE00"
-ASH = "#FFF8DF"
+INK = "#10071F"
+STYX = "#A584FF"
+DEPTHS = "#8E68F5"
+ASH = "#F7F2FF"
 
 # --- Mark: a CAPTCHA checkbox that grew horns -------------------------------
 MARK = """
@@ -186,7 +186,7 @@ def captcha(tile=36, gap=2):
     img = np.empty((n, n, 3), np.uint8)
     img[:] = rgb(INK)
     v = np.nan_to_num(lum, nan=0.0)
-    img[(v * 2 > b) & (v > 0)] = rgb(BRIMSTONE)
+    img[(v * 2 > b) & (v > 0)] = rgb(STYX)
     img[v * 2 - 1 > b] = rgb(ASH)
     mask = np.zeros((n, n), bool)
     for r in range(3):
@@ -227,8 +227,8 @@ def place_captcha(img, x, y, tile=36, gap=2):
 
 def canvas(h, w, reach=0.5):
     img = np.empty((h, w, 3), np.uint8)
-    img[:] = rgb(BRIMSTONE)
-    img[flames(h, w, reach)] = rgb(EMBER)
+    img[:] = rgb(STYX)
+    img[flames(h, w, reach)] = rgb(DEPTHS)
     return img
 
 
@@ -268,18 +268,18 @@ def main():
     mark, word = bitmap(MARK), wordmark()
 
     # Logos
-    for name, color in (("ink", INK), ("brimstone", BRIMSTONE)):
+    for name, color in (("ink", INK), ("styx", STYX)):
         svg(f"logo/mark-{name}.svg", 16, 15, [(color, path_of(mark))])
-    svg("logo/icon.svg", 24, 24, [(INK, path_of(mark, 4, 4))], BRIMSTONE)
+    svg("logo/icon.svg", 24, 24, [(INK, path_of(mark, 4, 4))], STYX)
     w = 16 + 5 + word.shape[1]
-    for name, m, t in (("light", INK, INK), ("dark", BRIMSTONE, ASH)):
+    for name, m, t in (("light", INK, INK), ("dark", STYX, ASH)):
         svg(f"logo/lockup-{name}.svg", w, 18,
             [(m, path_of(mark)), (t, path_of(word, 21, 3))])
 
     # Icons: the 16px one drops the padding so each pixel stays whole
     for size, n in ((16, 1), (32, 1), (48, 2), (128, 5), (512, 21)):
         img = np.empty((size, size, 3), np.uint8)
-        img[:] = rgb(BRIMSTONE)
+        img[:] = rgb(STYX)
         m = scale(mark, n)
         stamp(img, m, (size - m.shape[1]) // 2, (size - m.shape[0]) // 2, INK)
         save(img, f"icons/icon-{size}.png")

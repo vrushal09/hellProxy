@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFC917?style=flat-square&labelColor=171203" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/status-early%20development-FFC917?style=flat-square&labelColor=171203" alt="Status: early development">
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-FFC917?style=flat-square&labelColor=171203" alt="Pull requests welcome"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A584FF?style=flat-square&labelColor=10071F" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/status-early%20development-A584FF?style=flat-square&labelColor=10071F" alt="Status: early development">
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-A584FF?style=flat-square&labelColor=10071F" alt="Pull requests welcome"></a>
 </p>
 
 > [!NOTE]
@@ -48,7 +48,7 @@ Use hellProxy on sites you own or have permission to automate, such as for testi
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/mark-brimstone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/mark-styx.svg">
     <img src="brand/logo/mark-ink.svg" alt="hellProxy logo" width="40">
   </picture>
   <br>

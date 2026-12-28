@@ -2,14 +2,14 @@
 
 <img src="logo/icon.svg" alt="hellProxy icon" width="96">
 
-**The mark** is a CAPTCHA checkbox that grew horns, already ticked. **The colour** is brimstone, the yellow sulphur that hell is said to burn on. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
+**The mark** is a CAPTCHA checkbox that grew horns, already ticked. **The colour** is Styx violet, named after the river at the edge of the underworld. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
 
 ## Files
 
 | File | Use it for |
 | --- | --- |
 | `logo/mark-ink.svg` | Mark on light backgrounds |
-| `logo/mark-brimstone.svg` | Mark on dark backgrounds |
+| `logo/mark-styx.svg` | Mark on dark backgrounds |
 | `logo/lockup-light.svg` | Mark and name on light backgrounds |
 | `logo/lockup-dark.svg` | Mark and name on dark backgrounds |
 | `logo/icon.svg` | App icon and avatar |
@@ -21,17 +21,17 @@
 
 | Name | Hex | Role |
 | --- | --- | --- |
-| Brimstone | `#FFC917` | Accent and main background |
-| Ember | `#F2AE00` | Dithered texture on brimstone only |
-| Ink | `#171203` | Text and mark |
-| Ash | `#FFF8DF` | Highlights, and text on dark |
+| Styx | `#A584FF` | Accent and main background |
+| Depths | `#8E68F5` | Dithered texture on Styx only |
+| Ink | `#10071F` | Text and mark |
+| Ash | `#F7F2FF` | Highlights, and text on dark |
 
 ## Rules
 
 - Write the name as **hellProxy**: lowercase h, capital P.
 - Leave clear space of at least one horn's height around the mark.
 - Keep the pixels square. Scale the PNGs by whole numbers, and don't smooth, rotate or outline the mark.
-- Don't put brimstone text on white; it is too faint to read.
+- Don't put Styx text on white; it is too faint to read.
 
 ## Rebuild
 
