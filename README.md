@@ -19,7 +19,7 @@
 
 hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recognition models inside your browser. It needs no API key, paid solving service or backend. It also clicks visible Cloudflare Turnstile checkboxes.
 
-**Jump to:** [Website](https://vrushal09.github.io/hellProxy/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
+**Jump to:** [Website](https://vrushal09.github.io/hellProxy/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy/hcaptcha-solver/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
 
 ## Structure
 
