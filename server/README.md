@@ -1,3 +1,3 @@
 # server
 
-The hellProxy backend that the extension talks to. Code coming soon.
+Intentionally empty for now. The extension runs locally without a backend.
