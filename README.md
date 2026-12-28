@@ -2,8 +2,10 @@
   <img src="brand/banner/banner.png" alt="hellProxy, an open-source CAPTCHA solver by Mehta Vrushal" width="100%">
 </p>
 
+<h1 align="center">hellProxy: open-source CAPTCHA solver extension</h1>
+
 <p align="center">
-  <b>An open-source, local-first CAPTCHA solver browser extension that runs automatically.</b>
+  <b>A free, local-first Chrome extension for automatic CAPTCHA solving: reCAPTCHA v2, hCaptcha and Cloudflare Turnstile checkboxes.</b>
 </p>
 
 <p align="center">
@@ -14,6 +16,10 @@
 
 > [!NOTE]
 > hellProxy is in early development. The browser extension is available as an unpacked folder or release ZIP; the server folder is intentionally empty for now.
+
+hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recognition models inside your browser. It needs no API key, paid solving service or backend. It also clicks visible Cloudflare Turnstile checkboxes.
+
+**Jump to:** [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
 
 ## Structure
 
@@ -77,6 +83,16 @@ git clone https://github.com/vrushal09/hellProxy.git
 ```
 
 Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder. No further configuration is needed.
+
+## FAQ
+
+**Is this CAPTCHA solver free?** Yes. It is MIT licensed, with no API key, account or per-solve fee.
+
+**Are my CAPTCHA images uploaded?** No. Images are classified on your device. The hCaptcha solver downloads models from GitHub, but does not upload images.
+
+**Does it solve reCAPTCHA v3?** No. It supports reCAPTCHA v2 checkbox and image challenges only. See [Not supported](#not-supported).
+
+**Which browsers does it work in?** Chrome 111 or newer. Other Chromium browsers that can load unpacked Manifest V3 extensions may work, but are not tested.
 
 ## Build and release
 
