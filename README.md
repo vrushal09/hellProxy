@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>An open-source CAPTCHA solver: a browser extension with its own server.</b>
+  <b>An open-source, local-first CAPTCHA solver browser extension that runs automatically.</b>
 </p>
 
 <p align="center">
@@ -13,24 +13,55 @@
 </p>
 
 > [!NOTE]
-> hellProxy is in early development. The structure and branding are in place, and the code is on its way. Watch the repo to follow along.
+> hellProxy is in early development. The browser extension is available as an unpacked folder or release ZIP; the server folder is intentionally empty for now.
 
 ## Structure
 
 ```
 hellProxy/
-├── extension/   Browser extension
-├── server/      Backend the extension talks to
+├── extension/   Icon-only Manifest V3 extension (runs automatically)
+├── server/      Intentionally empty for now
+├── scripts/     Release packaging script
+├── .github/     CI and automatic extension release workflows
 └── brand/       Logo, banner, icons and guidelines
 ```
 
-## Getting started
+## Browser extension
 
-There is nothing to install yet. Setup steps will be added here with the first release. To look around in the meantime:
+The unpacked Manifest V3 extension lives in [`extension/`](extension/README.md) and merges the solvers from the local collections:
+
+- **reCAPTCHA** — local ONNX models (`type.onnx` / `grid.onnx`) running in WASM; auto-opens and solves 3×3, 4×4 and dynamic 1×1 image grids without uploading tiles.
+- **hCaptcha** — bundled hektCaptcha hCaptcha solver (local MobileOne/YOLO graphs plus class-specific models from `hekt-static.akmal.dev`).
+- **OOCL / CargoSmart rotation puzzle** — browser port of the local OpenCV/NumPy engine: polar FFT logo correlation, overlay-canvas circle geometry, and a path-shaped slider drag.
+- **Cloudflare Turnstile helper** — clicks a visible Turnstile checkbox inside its frame.
+
+The extension has no popup or settings UI — just the toolbar logo. Everything is enabled by default and starts automatically when a supported widget is detected. No backend server is needed for now.
+
+### Install
+
+**From a release (recommended):**
+
+1. Download `hellProxy-extension-v<version>.zip` from [GitHub Releases](https://github.com/vrushal09/hellProxy/releases).
+2. Unzip it to a permanent folder.
+3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
+
+**From source:**
 
 ```sh
 git clone https://github.com/vrushal09/hellProxy.git
 ```
+
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder. No further configuration is needed.
+
+### Build and release
+
+```sh
+python scripts/package_extension.py --out dist
+```
+
+This produces `dist/hellProxy-extension-v<version>.zip` without Chrome's local `_metadata` folder. Pushing a `v*` tag runs the **Build extension release** GitHub Actions workflow, verifies the tag matches `extension/manifest.json`'s `version`, builds the ZIP, and attaches it to a GitHub Release automatically. The workflow can also be run manually from the Actions tab to download the ZIP as an artifact.
+
+See [`extension/README.md`](extension/README.md) for settings defaults, permissions, cleanups, limitations and third-party notices.
 
 ## Contributing
 
