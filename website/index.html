@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hellProxy: open-source CAPTCHA solver extension for Chrome</title>
+<meta name="description" content="Free, open-source Chrome extension for reCAPTCHA v2, hCaptcha and Cloudflare Turnstile checkboxes. Image models run on your device, with no API key.">
+<meta name="theme-color" content="#F7F2FF">
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy/">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy/assets/social-preview.png">
+<meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="hellProxy: open-source CAPTCHA solver extension">
+<meta property="og:description" content="Solves image CAPTCHAs on your own device. Free, MIT licensed, no API key.">
+<link rel="icon" type="image/png" href="assets/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="nav">
+  <a href="#main" aria-label="hellProxy home"><img src="assets/lockup-light.svg" alt="hellProxy" width="190" height="36"></a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#supported">Supported</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/vrushal09/hellProxy">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <p class="eyebrow">Open-source CAPTCHA solver</p>
+  <h1>The CAPTCHA solver that stays in your browser</h1>
+  <p class="lede">A free Chrome extension that spots a CAPTCHA, reads the images on your device and answers it for you.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy">View the source</a>
+  </div>
+</section>
+
+<section class="stack" aria-label="What is inside hellProxy">
+  <ul class="layers">
+    <li data-layer="1">The page you're on</li>
+    <li data-layer="2">CAPTCHA detection</li>
+    <li data-layer="3">Image models</li>
+    <li data-layer="4">ONNX Runtime</li>
+    <li data-layer="5">Chrome extension</li>
+  </ul>
+
+  <svg class="iso" viewBox="-184 -14 456 498" aria-hidden="true">
+    <g transform="translate(0 206)"><g class="layer" data-layer="5">
+      <path class="side deep" d="M-173.2 100 86.6 250v24L-173.2 124zM86.6 250 259.8 150v24L86.6 274z"/>
+      <path class="top" d="M0 0 259.8 150 86.6 250-173.2 100z"/>
+      <g transform="matrix(.866 .5 -.866 .5 0 0)"><path class="ink" d="M8 184h8v8h-8zM284 184h8v8h-8zM284 8h8v8h-8z"/></g>
+    </g></g>
+
+    <g transform="translate(0 158)"><g class="layer" data-layer="4">
+      <path class="side" d="M-173.2 100 86.6 250v7L-173.2 107zM86.6 250 259.8 150v7L86.6 257z"/>
+      <path class="top" d="M0 0 259.8 150 86.6 250-173.2 100z"/>
+      <g transform="matrix(.866 .5 -.866 .5 0 0)">
+        <path class="line" d="M12 176h40v12h36v-12h48v12h40v-12h52v12h60M276 12v40h12v44h-12v40h12v40"/>
+        <path class="ink" d="M48 172h8v8h-8zM132 172h8v8h-8zM224 172h8v8h-8zM272 48h8v8h-8zM272 92h8v8h-8z"/>
+      </g>
+    </g></g>
+
+    <g transform="translate(0 110)"><g class="layer" data-layer="3">
+      <path class="side" d="M-173.2 100 86.6 250v7L-173.2 107zM86.6 250 259.8 150v7L86.6 257z"/>
+      <path class="top" d="M0 0 259.8 150 86.6 250-173.2 100z"/>
+      <g transform="matrix(.866 .5 -.866 .5 0 0)">
+        <path class="box" d="M10 162h28v28h-28zM44 162h28v28h-28zM112 162h28v28h-28zM146 162h28v28h-28zM214 162h28v28h-28zM262 10h28v28h-28zM262 44h28v28h-28zM262 112h28v28h-28zM262 162h28v28h-28z"/>
+        <path class="styx" d="M78 162h28v28H78zM180 162h28v28h-28zM262 78h28v28h-28z"/>
+      </g>
+    </g></g>
+
+    <g transform="translate(0 62)"><g class="layer" data-layer="2">
+      <path class="side" d="M-173.2 100 86.6 250v7L-173.2 107zM86.6 250 259.8 150v7L86.6 257z"/>
+      <path class="top" d="M0 0 259.8 150 86.6 250-173.2 100z"/>
+      <g transform="matrix(.866 .5 -.866 .5 0 0)">
+        <path class="box" d="M10 130h84v60H10zM102 130h84v60h-84zM194 130h96v60h-96zM194 10h96v112h-96z"/>
+        <path class="ink" d="M18 172h10v10H18zM110 172h10v10h-10zM202 172h10v10h-10z"/>
+      </g>
+    </g></g>
+
+    <g class="layer" data-layer="1">
+      <path class="side" d="M-173.2 100 86.6 250v7L-173.2 107zM86.6 250 259.8 150v7L86.6 257z"/>
+      <path class="top" d="M0 0 259.8 150 86.6 250-173.2 100z"/>
+      <g transform="matrix(.866 .5 -.866 .5 0 0)">
+        <path class="styx" d="M0 0h300v20H0z"/>
+        <path class="ink" d="M8 7h6v6H8zM18 7h6v6h-6zM28 7h6v6h-6z"/>
+        <path class="line" d="M0 20h300"/>
+        <path class="ink" d="M20 42h70v8H20z"/>
+        <path class="faint" d="M20 60h96v5H20zM20 72h84v5H20zM20 84h92v5H20zM20 96h52v5H20z"/>
+        <path class="box" d="M20 146h104v30H20z"/>
+        <path class="ink" d="M28 153h16v16H28z"/>
+        <path class="faint" d="M52 158h50v6H52z"/>
+        <path class="box" d="M146 34h138v150H146z"/>
+        <g class="tiles">
+          <path d="M152 40h38v42h-38z"/><path class="hit" d="M196 40h38v42h-38z"/><path d="M240 40h38v42h-38z"/>
+          <path d="M152 88h38v42h-38z"/><path class="hit b" d="M196 88h38v42h-38z"/><path class="hit c" d="M240 88h38v42h-38z"/>
+          <path d="M152 136h38v42h-38z"/><path d="M196 136h38v42h-38z"/><path d="M240 136h38v42h-38z"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <ul class="claims">
+    <li>Images stay on your device</li>
+    <li>No API key or account</li>
+    <li>MIT licensed</li>
+  </ul>
+</section>
+
+<section class="panel" id="how">
+  <div class="steps">
+    <div class="intro">
+      <h2>How hellProxy works</h2>
+      <p>Install it once. There are no settings to change, and every solver is on from the start.</p>
+    </div>
+    <details name="step" data-step="0" open>
+      <summary><span class="num">1</span>Install the extension</summary>
+      <p>Download the ZIP from GitHub and unzip it. Open <code>chrome://extensions</code>, turn on Developer mode, choose Load unpacked and select the folder.</p>
+    </details>
+    <details name="step" data-step="1">
+      <summary><span class="num">2</span>Open a page with a CAPTCHA</summary>
+      <p>hellProxy finds the widget and ticks its checkbox. Click the toolbar icon whenever you want to see what it is doing.</p>
+    </details>
+    <details name="step" data-step="2">
+      <summary><span class="num">3</span>Let it answer</summary>
+      <p>Models on your device pick the matching images. If hellProxy can't answer a challenge, it can ask for a new one.</p>
+    </details>
+  </div>
+
+  <div class="stage">
+    <div class="card">
+      <div class="popup" data-state="waiting">
+        <div class="badge"><img src="assets/mark-ink.svg" alt="" width="32" height="30"></div>
+        <div><p class="p-title">Waiting for captcha</p><p class="p-note">hellProxy is on</p></div>
+        <div class="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="figures">
+        <div><p>hCaptcha models</p><strong>487</strong><small>Downloaded when needed</small></div>
+        <div><p>Solving fee</p><strong>$0</strong><small>Free and open source</small></div>
+      </div>
+      <div class="coverage">
+        <h3>reCAPTCHA objects recognised</h3>
+        <p><span>3×3 grids</span><b>16</b></p>
+        <div class="bar" style="--n:16"></div>
+        <p><span>4×4 grids</span><b>11</b></p>
+        <div class="bar" style="--n:11"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="supported">
+  <h2>Supported CAPTCHAs</h2>
+  <ul class="support">
+    <li><img src="assets/recaptcha.svg" alt="" width="36" height="36"><h3>reCAPTCHA v2</h3><p>Checkbox, 3×3 grids, replacing tiles and 4×4 grids.</p></li>
+    <li><img src="assets/hcaptcha.png" alt="" width="36" height="36"><h3>hCaptcha</h3><p>Checkbox, image grids and multiple choice.</p></li>
+    <li><img src="assets/cloudflare.svg" alt="" width="36" height="36"><h3>Cloudflare Turnstile</h3><p>Clicks the visible checkbox. It doesn't solve challenges or create tokens.</p></li>
+  </ul>
+  <p class="fine">Not supported: reCAPTCHA v3, invisible scoring, audio challenges and typed-text CAPTCHAs.</p>
+</section>
+
+<section class="block faq" id="faq">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Is it free?</summary><p>Yes. hellProxy is MIT licensed, with no account, API key or charge per CAPTCHA.</p></details>
+    <details><summary>Are my CAPTCHA images uploaded?</summary><p>No. Images are classified on your device. For hCaptcha, the extension downloads models from GitHub and keeps them for next time.</p></details>
+    <details><summary>Which browsers work?</summary><p>Chrome 111 or newer. Other Chromium browsers may work, but they haven't been tested.</p></details>
+    <details><summary>Where should I use it?</summary><p>On sites you own or have permission to automate, such as for testing, research and accessibility. You are responsible for following the law and each site's terms.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <img src="assets/mark-ink.svg" alt="" width="64" height="60">
+    <p>hellProxy is in early development.<br>Ideas and pull requests are welcome.</p>
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy">Contribute on GitHub</a>
+  </div>
+  <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. Logos belong to their owners. hellProxy is not affiliated with or endorsed by them.</p>
+</footer>
+</div>
+</body>
+</html>
