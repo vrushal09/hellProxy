@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Turnstile Auto Clicker for Chrome, Free | hellProxy</title>
+<meta name="description" content="A free, open-source Chrome extension that clicks the Cloudflare Turnstile checkbox for you. See what it can do, and why it can't guarantee a pass.">
+<script>
+  // Same theme as the homepage: the visitor's choice, or the system's.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  if (!["light", "dark"].includes(document.documentElement.dataset.theme)) {
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+</script>
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hellProxy">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/">
+<meta property="og:title" content="Free Cloudflare Turnstile auto clicker for Chrome">
+<meta property="og:description" content="hellProxy finds the visible Turnstile checkbox and clicks it for you. Free and open source.">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy-captcha-solver/assets/social-preview.png">
+<meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="nav plain">
+  <a href="../" aria-label="hellProxy home"><img class="on-light" src="../assets/lockup-light.svg" alt="hellProxy" width="190" height="36"><img class="on-dark" src="../assets/lockup-dark.svg" alt="hellProxy" width="190" height="36"></a>
+  <a href="https://github.com/vrushal09/hellProxy-captcha-solver">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Cloudflare Turnstile auto clicker for Chrome</h1>
+  <p class="lede">hellProxy finds the visible Turnstile checkbox and clicks it for you. Cloudflare still decides whether you pass.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy-captcha-solver">View the source</a>
+  </div>
+</section>
+
+<article class="guide">
+<h2>What it does</h2>
+  <table>
+    <tr><th scope="col">Turnstile</th><th scope="col">Supported</th></tr>
+    <tr><td>Visible “Verify you are human” checkbox</td><td>Yes, if it can find the checkbox</td></tr>
+    <tr><td>Widgets with no checkbox</td><td>Nothing to click</td></tr>
+    <tr><td>Creating or supplying a Turnstile token</td><td>No</td></tr>
+  </table>
+
+  <h2>Why a click may not be enough</h2>
+  <p>Turnstile has no image puzzle. It checks the browser in the background and sometimes shows a checkbox. hellProxy saves you the click, but it doesn't change the result of those checks. If Cloudflare refuses the visit, the extension can't override it.</p>
+
+  <h2>How it works</h2>
+  <p>The extension runs inside the Turnstile frame. It waits for a checkbox to appear, then clicks each one once. The toolbar popup shows when a widget is found and when it has been clicked.</p>
+
+  <h2>Install it</h2>
+  <ol>
+    <li>Download the ZIP from the <a href="https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest">latest release</a> and unzip it to a permanent folder.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+    <li>Choose <b>Load unpacked</b> and select the folder.</li>
+  </ol>
+  <p>It needs Chrome 111 or newer. There is no account, API key or settings page.</p>
+
+  <h2>Where to use it</h2>
+  <p>Use it on sites you own or have permission to automate, such as for testing, research and accessibility. You are responsible for following the law and each site's terms.</p>
+
+  <p>For image challenges, see the <a href="../recaptcha-solver/">reCAPTCHA v2 solver</a> and <a href="../hcaptcha-solver/">hCaptcha solver</a>, or <a href="../">everything hellProxy supports</a>.</p>
+</article>
+</main>
+
+<footer>
+  <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. hellProxy is not affiliated with or endorsed by the CAPTCHA providers it names.</p>
+</footer>
+</div>
+</body>
+</html>

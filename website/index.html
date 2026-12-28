@@ -13,11 +13,11 @@
     document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 </script>
-<link rel="canonical" href="https://vrushal09.github.io/hellProxy/">
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy-captcha-solver/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="hellProxy">
-<meta property="og:url" content="https://vrushal09.github.io/hellProxy/">
-<meta property="og:image" content="https://vrushal09.github.io/hellProxy/assets/social-preview.png">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy-captcha-solver/">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy-captcha-solver/assets/social-preview.png">
 <meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="hellProxy: open-source CAPTCHA solver extension">
@@ -28,12 +28,12 @@
   "@type": "SoftwareApplication",
   "name": "hellProxy",
   "description": "Free, open-source CAPTCHA solver extension for Chrome that runs its image models on your device.",
-  "url": "https://vrushal09.github.io/hellProxy/",
-  "image": "https://vrushal09.github.io/hellProxy/assets/social-preview.png",
+  "url": "https://vrushal09.github.io/hellProxy-captcha-solver/",
+  "image": "https://vrushal09.github.io/hellProxy-captcha-solver/assets/social-preview.png",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Chrome 111 or newer",
-  "downloadUrl": "https://github.com/vrushal09/hellProxy/releases/latest",
-  "sameAs": "https://github.com/vrushal09/hellProxy",
+  "downloadUrl": "https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest",
+  "sameAs": "https://github.com/vrushal09/hellProxy-captcha-solver",
   "author": { "@type": "Person", "name": "Mehta Vrushal", "url": "https://github.com/vrushal09" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -56,7 +56,7 @@
     <a href="#how">How it works</a>
     <a href="#supported">Supported</a>
     <a href="#faq">FAQ</a>
-    <a href="https://github.com/vrushal09/hellProxy">GitHub</a>
+    <a href="https://github.com/vrushal09/hellProxy-captcha-solver">GitHub</a>
   </nav>
   <div class="tools">
     <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
@@ -73,8 +73,8 @@
   <h1>The <span class="pixel-word"><span>CAPTCHA</span><svg viewBox="0 0 68 12" aria-hidden="true"><path d="M1 0h6v1h-6zM0 1h8v1h-8zM0 2h2v1h-2zM6 2h2v1h-2zM0 3h2v1h-2zM6 3h2v1h-2zM0 4h2v1h-2zM0 5h2v1h-2zM0 6h2v1h-2zM0 7h2v1h-2zM0 8h2v1h-2zM6 8h2v1h-2zM0 9h2v1h-2zM6 9h2v1h-2zM0 10h8v1h-8zM1 11h6v1h-6zM11 0h6v1h-6zM10 1h8v1h-8zM10 2h2v1h-2zM16 2h2v1h-2zM10 3h2v1h-2zM16 3h2v1h-2zM10 4h2v1h-2zM16 4h2v1h-2zM10 5h2v1h-2zM16 5h2v1h-2zM10 6h8v1h-8zM10 7h8v1h-8zM10 8h2v1h-2zM16 8h2v1h-2zM10 9h2v1h-2zM16 9h2v1h-2zM10 10h2v1h-2zM16 10h2v1h-2zM10 11h2v1h-2zM16 11h2v1h-2zM20 0h7v1h-7zM20 1h8v1h-8zM20 2h2v1h-2zM26 2h2v1h-2zM20 3h2v1h-2zM26 3h2v1h-2zM20 4h2v1h-2zM26 4h2v1h-2zM20 5h2v1h-2zM26 5h2v1h-2zM20 6h8v1h-8zM20 7h7v1h-7zM20 8h2v1h-2zM20 9h2v1h-2zM20 10h2v1h-2zM20 11h2v1h-2zM30 0h8v1h-8zM30 1h8v1h-8zM33 2h2v1h-2zM33 3h2v1h-2zM33 4h2v1h-2zM33 5h2v1h-2zM33 6h2v1h-2zM33 7h2v1h-2zM33 8h2v1h-2zM33 9h2v1h-2zM33 10h2v1h-2zM33 11h2v1h-2zM41 0h6v1h-6zM40 1h8v1h-8zM40 2h2v1h-2zM46 2h2v1h-2zM40 3h2v1h-2zM46 3h2v1h-2zM40 4h2v1h-2zM40 5h2v1h-2zM40 6h2v1h-2zM40 7h2v1h-2zM40 8h2v1h-2zM46 8h2v1h-2zM40 9h2v1h-2zM46 9h2v1h-2zM40 10h8v1h-8zM41 11h6v1h-6zM50 0h2v1h-2zM56 0h2v1h-2zM50 1h2v1h-2zM56 1h2v1h-2zM50 2h2v1h-2zM56 2h2v1h-2zM50 3h2v1h-2zM56 3h2v1h-2zM50 4h2v1h-2zM56 4h2v1h-2zM50 5h8v1h-8zM50 6h8v1h-8zM50 7h2v1h-2zM56 7h2v1h-2zM50 8h2v1h-2zM56 8h2v1h-2zM50 9h2v1h-2zM56 9h2v1h-2zM50 10h2v1h-2zM56 10h2v1h-2zM50 11h2v1h-2zM56 11h2v1h-2zM61 0h6v1h-6zM60 1h8v1h-8zM60 2h2v1h-2zM66 2h2v1h-2zM60 3h2v1h-2zM66 3h2v1h-2zM60 4h2v1h-2zM66 4h2v1h-2zM60 5h2v1h-2zM66 5h2v1h-2zM60 6h8v1h-8zM60 7h8v1h-8zM60 8h2v1h-2zM66 8h2v1h-2zM60 9h2v1h-2zM66 9h2v1h-2zM60 10h2v1h-2zM66 10h2v1h-2zM60 11h2v1h-2zM66 11h2v1h-2z"/></svg></span> solver that stays in your browser</h1>
   <p class="lede">A free Chrome extension that spots a CAPTCHA, reads the images on your device and answers it for you.</p>
   <div class="actions">
-    <a class="btn primary" href="https://github.com/vrushal09/hellProxy/releases/latest">Download the extension</a>
-    <a class="btn" href="https://github.com/vrushal09/hellProxy"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the source</a>
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy-captcha-solver"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the source</a>
   </div>
 </section>
 
@@ -144,7 +144,7 @@
   <ul class="support">
     <li><img src="assets/recaptcha.svg" alt="" width="24" height="24"><span><a href="recaptcha-solver/">reCAPTCHA v2</a></span><small>Image grids</small></li>
     <li><img src="assets/hcaptcha.png" alt="" width="24" height="24"><span><a href="hcaptcha-solver/">hCaptcha</a></span><small>Image challenges</small></li>
-    <li><img src="assets/cloudflare.svg" alt="" width="24" height="24"><span>Cloudflare Turnstile</span><small>Checkbox click only</small></li>
+    <li><img src="assets/cloudflare.svg" alt="" width="24" height="24"><span><a href="turnstile-solver/">Cloudflare Turnstile</a></span><small>Checkbox click only</small></li>
   </ul>
 </section>
 
@@ -153,7 +153,7 @@
   <div class="accordion">
     <div class="item open">
       <h3><button type="button" aria-expanded="true" aria-controls="answer-4">Is it free?</button></h3>
-      <div class="answer" id="answer-4"><p>Yes. hellProxy is MIT licensed, with no account, API key or charge per CAPTCHA.</p></div>
+      <div class="answer" id="answer-4"><p>Yes. hellProxy is MIT licensed, with no account, API key or charge per CAPTCHA. See how it <a href="open-source-captcha-solvers/">compares with other open-source CAPTCHA solvers</a>.</p></div>
     </div>
     <div class="item">
       <h3><button type="button" aria-expanded="false" aria-controls="answer-5">Are my CAPTCHA images uploaded?</button></h3>
@@ -180,7 +180,7 @@
   <div class="foot">
     <img src="assets/mark-styx.svg" alt="" width="64" height="60">
     <p>hellProxy is in early development.<br>Ideas and pull requests are welcome.</p>
-    <a class="btn primary" href="https://github.com/vrushal09/hellProxy"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Contribute on GitHub</a>
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy-captcha-solver"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Contribute on GitHub</a>
   </div>
   <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. Logos belong to their owners. hellProxy is not affiliated with or endorsed by them.</p>
 </footer>

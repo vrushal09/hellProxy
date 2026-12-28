@@ -23,7 +23,7 @@
 
 hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recognition models inside your browser. It needs no API key, paid solving service or backend. It also clicks visible Cloudflare Turnstile checkboxes.
 
-**Jump to:** [Why hellProxy](#why-hellproxy) · [Website](https://vrushal09.github.io/hellProxy/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy/hcaptcha-solver/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
+**Jump to:** [Why hellProxy](#why-hellproxy) · [Website](https://vrushal09.github.io/hellProxy-captcha-solver/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy-captcha-solver/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy-captcha-solver/hcaptcha-solver/) · [Turnstile auto clicker](https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/) · [Compare solvers](https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
 
 ## Why hellProxy
 
@@ -84,14 +84,14 @@ reCAPTCHA v3 and invisible scoring, audio challenges, and typed-text CAPTCHAs.
 
 **From a release (recommended):**
 
-1. Download `hellProxy-extension-v<version>.zip` from [GitHub Releases](https://github.com/vrushal09/hellProxy/releases).
+1. Download `hellProxy-extension-v<version>.zip` from [GitHub Releases](https://github.com/vrushal09/hellProxy-captcha-solver/releases).
 2. Unzip it to a permanent folder.
 3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the unzipped folder.
 
 **From source:**
 
 ```sh
-git clone https://github.com/vrushal09/hellProxy.git
+git clone https://github.com/vrushal09/hellProxy-captcha-solver.git
 ```
 
 Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder. No further configuration is needed.

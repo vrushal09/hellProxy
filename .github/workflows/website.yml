@@ -33,3 +33,15 @@ jobs:
         with: { path: website }
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deploy
+      # Tells Bing and the other IndexNow search engines about the pages. Google doesn't use it.
+      # The key is public by design: it only proves that we control the site.
+      - name: Notify search engines
+        continue-on-error: true
+        env:
+          SITE: https://vrushal09.github.io/hellProxy-captcha-solver/
+          KEY: 25aceda3ff6f8578a990ffacc362607e
+        run: |
+          grep -oP '(?<=<loc>)[^<]+' website/sitemap.xml |
+            jq -Rn --arg key "$KEY" --arg site "$SITE" \
+              '{host: "vrushal09.github.io", key: $key, keyLocation: "\($site)\($key).txt", urlList: [inputs]}' |
+            curl -sS --fail-with-body --retry 3 -H 'Content-Type: application/json' --data-binary @- https://api.indexnow.org/indexnow

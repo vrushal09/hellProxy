@@ -5,7 +5,7 @@
 > [!CAUTION]
 > Do not open a public issue.
 
-[Report it privately on GitHub](https://github.com/vrushal09/hellProxy/security/advisories/new). Include the steps to reproduce, the part affected (extension, server or CI) and the impact. We aim to reply within 3 business days.
+[Report it privately on GitHub](https://github.com/vrushal09/hellProxy-captcha-solver/security/advisories/new). Include the steps to reproduce, the part affected (extension, server or CI) and the impact. We aim to reply within 3 business days.
 
 ## Supported versions
 

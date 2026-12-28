@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vrushal09.github.io/hellProxy/</loc></url>
-  <url><loc>https://vrushal09.github.io/hellProxy/recaptcha-solver/</loc></url>
-  <url><loc>https://vrushal09.github.io/hellProxy/hcaptcha-solver/</loc></url>
+  <url><loc>https://vrushal09.github.io/hellProxy-captcha-solver/</loc></url>
+  <url><loc>https://vrushal09.github.io/hellProxy-captcha-solver/recaptcha-solver/</loc></url>
+  <url><loc>https://vrushal09.github.io/hellProxy-captcha-solver/hcaptcha-solver/</loc></url>
+  <url><loc>https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/</loc></url>
+  <url><loc>https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/</loc></url>
 </urlset>

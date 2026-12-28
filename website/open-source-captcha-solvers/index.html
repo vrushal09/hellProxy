@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Source CAPTCHA Solvers Compared (2026) | hellProxy</title>
+<meta name="description" content="Compare open-source CAPTCHA solvers: hellProxy, Buster, hcaptcha-challenger, hektCaptcha and NopeCHA. See what each one solves, its licence and its limits.">
+<script>
+  // Same theme as the homepage: the visitor's choice, or the system's.
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  if (!["light", "dark"].includes(document.documentElement.dataset.theme)) {
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+</script>
+<link rel="canonical" href="https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hellProxy">
+<meta property="og:url" content="https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/">
+<meta property="og:title" content="Open-source CAPTCHA solvers compared">
+<meta property="og:description" content="What hellProxy, Buster, hcaptcha-challenger, hektCaptcha and NopeCHA solve, and which are still open source.">
+<meta property="og:image" content="https://vrushal09.github.io/hellProxy-captcha-solver/assets/social-preview.png">
+<meta property="og:image:alt" content="hellProxy, an open-source CAPTCHA solver">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+
+<header class="nav plain">
+  <a href="../" aria-label="hellProxy home"><img class="on-light" src="../assets/lockup-light.svg" alt="hellProxy" width="190" height="36"><img class="on-dark" src="../assets/lockup-dark.svg" alt="hellProxy" width="190" height="36"></a>
+  <a href="https://github.com/vrushal09/hellProxy-captcha-solver">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Open-source CAPTCHA solvers compared</h1>
+  <p class="lede">Five options, what each one solves and which are still open source. We make hellProxy, so check the linked projects too.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest">Download the extension</a>
+    <a class="btn" href="https://github.com/vrushal09/hellProxy-captcha-solver">View the source</a>
+  </div>
+</section>
+
+<article class="guide">
+<h2>At a glance</h2>
+  <table>
+    <tr><th scope="col">Project</th><th scope="col">Solves</th><th scope="col">Source code</th></tr>
+    <tr><td><a href="../">hellProxy</a></td><td>reCAPTCHA v2 and hCaptcha images, Turnstile checkbox clicks</td><td>Open, MIT</td></tr>
+    <tr><td><a href="https://github.com/dessant/buster">Buster</a></td><td>reCAPTCHA audio challenges</td><td>Open, GPL-3.0</td></tr>
+    <tr><td><a href="https://github.com/QIN2DIM/hcaptcha-challenger">hcaptcha-challenger</a></td><td>hCaptcha, from Python</td><td>Open, GPL-3.0</td></tr>
+    <tr><td><a href="https://github.com/Wikidepia/hektCaptcha-extension">hektCaptcha</a></td><td>hCaptcha images</td><td>Open, GPL-3.0, archived</td></tr>
+    <tr><td><a href="https://github.com/NopeCHALLC/nopecha-extension">NopeCHA</a></td><td>Many types, including reCAPTCHA, Turnstile and text</td><td>Closed since 2023</td></tr>
+  </table>
+  <p>Checked against each project's GitHub page on 28 December 2026.</p>
+
+  <h2>Which one to choose</h2>
+  <ul>
+    <li><b>You want image challenges answered automatically, on your device:</b> hellProxy. It is new and in early development, and you install it by hand.</li>
+    <li><b>You want a mature extension from a browser store:</b> Buster. It uses speech recognition on the audio challenge, and you start it with a button in the reCAPTCHA widget. It is available for Chrome, Edge, Firefox and Opera.</li>
+    <li><b>You are writing Python automation for hCaptcha:</b> hcaptcha-challenger. Its getting started example uses Playwright and a Gemini API key.</li>
+    <li><b>You need many CAPTCHA types and don't need open source:</b> NopeCHA. It uses the company's hosted API, with up to 100 free requests a day without a key.</li>
+  </ul>
+  <p>hektCaptcha solved hCaptcha locally in the browser, but its author has archived it and stopped updates.</p>
+
+  <h2>What to check before you install one</h2>
+  <ul>
+    <li><b>Where solving happens.</b> A hosted service receives the challenge. A local solver keeps the images on your device.</li>
+    <li><b>Whether it is maintained.</b> CAPTCHAs change often, so an archived solver may stop working.</li>
+    <li><b>Which challenges it covers.</b> “Supports reCAPTCHA” can mean images, audio or only the checkbox.</li>
+  </ul>
+
+  <h2>Try hellProxy</h2>
+  <ol>
+    <li>Download the ZIP from the <a href="https://github.com/vrushal09/hellProxy-captcha-solver/releases/latest">latest release</a> and unzip it to a permanent folder.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+    <li>Choose <b>Load unpacked</b> and select the folder.</li>
+  </ol>
+  <p>It needs Chrome 111 or newer. There is no account, API key or settings page.</p>
+
+  <h2>Where to use it</h2>
+  <p>Use it on sites you own or have permission to automate, such as for testing, research and accessibility. You are responsible for following the law and each site's terms.</p>
+
+  <p>See also: <a href="../recaptcha-solver/">reCAPTCHA v2 solver</a>, <a href="../hcaptcha-solver/">hCaptcha solver</a> and <a href="../turnstile-solver/">Turnstile auto clicker</a>.</p>
+</article>
+</main>
+
+<footer>
+  <p class="legal">© 2026 <a href="https://github.com/vrushal09">Mehta Vrushal</a>. hellProxy is not affiliated with or endorsed by the CAPTCHA providers it names.</p>
+</footer>
+</div>
+</body>
+</html>
