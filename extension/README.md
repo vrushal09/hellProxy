@@ -15,6 +15,21 @@ folder is intentionally empty for now.
 | **OOCL / CargoSmart rotation puzzle** | `oocl/oocl-solver.mjs`, `oocl/oocl-logo-mask.png`, `content/oocl.js`, `content/oocl-bridge.js` | Browser port of the local OpenCV/NumPy engine from `ciffitrack`. Composites the widget canvases, reads the disk geometry from the overlay canvas alpha, estimates the rotation by polar FFT correlation against the logo mask, and drags the slider along a human-like path. Refuses to drag when `status` is `needs_review`. |
 | **Cloudflare Turnstile helper** | `content/turnstile.js` | Clicks a visible Turnstile checkbox inside `challenges.cloudflare.com` frames. It waits for the site's own token and never fabricates one. |
 
+## Challenge types
+
+| Solver | Challenge | How it is answered |
+| --- | --- | --- |
+| reCAPTCHA | 3x3 and dynamic 1x1 tiles | `type.onnx`, 100 px tiles, 16 object classes, one threshold per class |
+| reCAPTCHA | 4x4 | `grid.onnx` (EfficientNet-B1), 450 px image, 11 object classes, one threshold per class and cell |
+| hCaptcha | `CLASSIFY` (image grid) | MobileOne features, then a downloaded classifier for the prompt |
+| hCaptcha | `NESTED_CLASSIFY` (image grid) | Tries a downloaded list of classifiers in order |
+| hCaptcha | `MULTI_CHOICE` | Scores every answer with its own classifier and picks the best |
+| hCaptcha | `BOUNDING_BOX` (click the object) | Downloaded YOLOv5 detector, then bundled NMS |
+| OOCL | Rotation slider | Logo correlation; drags only at overlap >= 0.65 and margin >= 0.015 |
+| Turnstile | Visible checkbox | One simulated click per checkbox element |
+
+The 4x4 model has no class for boats, bridges, cars, mountains or palm trees.
+
 ## Install (unpacked)
 
 1. Open `chrome://extensions`.
@@ -41,6 +56,12 @@ Pushing a `v*` tag builds the same ZIP in the **Build extension release** GitHub
 Actions workflow and attaches it to a GitHub release automatically (the tag
 must match `manifest.json`'s `version`). The workflow can also be run manually
 from the Actions tab to download the ZIP as a workflow artifact.
+
+## Environment
+
+The extension reads no environment variables and needs no `.env` file or API
+key. Its settings are the defaults below. The release workflow uses only the
+`GITHUB_TOKEN` that GitHub Actions provides.
 
 ## Defaults
 
@@ -99,16 +120,19 @@ extension/
 
 ## Limitations
 
-- hCaptcha class models are remote; if `hekt-static.akmal.dev` is unavailable
-  or lacks a prompt model, the bundled hCaptcha path cannot solve that prompt.
+- **hCaptcha solving is currently broken.** Every task needs files from
+  `hekt-static.akmal.dev`, which no longer resolves in DNS (checked
+  2026-12-28). Only the checkbox click still runs.
 - reCAPTCHA support covers v2 image grids (3x3, 4x4, dynamic 1x1); it does not
   solve invisible/v3 score challenges.
 - OOCL geometry uses the overlay canvas alpha; if the widget changes its DOM
   or canvas layout, the fallback circle search is approximate. Confidence
   scores are heuristics, not calibrated probabilities. The website's own
   response remains the only verification.
-- The Turnstile helper only clicks the checkbox; challenges that require an
-  interactive puzzle or site-specific token are not bypassed.
+- The Turnstile helper is experimental. It searches the frame's regular DOM,
+  not shadow roots, so it may not find the checkbox. It only clicks;
+  challenges that require an interactive puzzle or site-specific token are not
+  bypassed.
 - Use on sites you own or are authorized to automate. See
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for bundled solver/model
   provenance and license notes (including GPL-3.0 hCaptcha weight lineage).

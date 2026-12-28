@@ -22,22 +22,47 @@ hellProxy/
 ├── extension/   Icon-only Manifest V3 extension (runs automatically)
 ├── server/      Intentionally empty for now
 ├── scripts/     Release packaging script
+├── docs/        Provider logos used in this README
 ├── .github/     CI and automatic extension release workflows
 └── brand/       Logo, banner, icons and guidelines
 ```
 
 ## Browser extension
 
-The unpacked Manifest V3 extension lives in [`extension/`](extension/README.md) and merges the solvers from the local collections:
+The Manifest V3 extension lives in [`extension/`](extension/README.md). It has no popup or settings, just the toolbar icon. Every solver is on by default and starts when its CAPTCHA appears. There is no backend, API key or `.env` file to set up.
 
-- **reCAPTCHA** — local ONNX models (`type.onnx` / `grid.onnx`) running in WASM; auto-opens and solves 3×3, 4×4 and dynamic 1×1 image grids without uploading tiles.
-- **hCaptcha** — bundled hektCaptcha hCaptcha solver (local MobileOne/YOLO graphs plus class-specific models from `hekt-static.akmal.dev`).
-- **OOCL / CargoSmart rotation puzzle** — browser port of the local OpenCV/NumPy engine: polar FFT logo correlation, overlay-canvas circle geometry, and a path-shaped slider drag.
-- **Cloudflare Turnstile helper** — clicks a visible Turnstile checkbox inside its frame.
+## Supported CAPTCHAs
 
-The extension has no popup or settings UI — just the toolbar logo. Everything is enabled by default and starts automatically when a supported widget is detected. No backend server is needed for now.
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | CAPTCHA | Types | Where it runs | Status |
+| :---: | --- | --- | --- | --- |
+| <img src="docs/logos/recaptcha.svg" alt="reCAPTCHA logo" width="37" align="absmiddle"> | **reCAPTCHA v2** | Checkbox, 3×3 grid, 3×3 grid with replacing tiles, 4×4 grid | On your device | Included |
+| <img src="docs/logos/hcaptcha.png" alt="hCaptcha logo" width="37" align="absmiddle"> | **hCaptcha** | Checkbox, image grid, multiple choice, click the object | On your device, with models downloaded per task | **Not working:** the model host is offline |
+| <img src="docs/logos/cloudflare.svg" alt="Cloudflare logo" width="37" align="absmiddle"> | **Cloudflare Turnstile** | Visible checkbox | On your device | Experimental |
 
-### Install
+### reCAPTCHA v2
+
+Two bundled ONNX models read the tiles, and no image leaves your browser. One handles 3×3 grids and the other handles 4×4.
+
+| Grid | Objects it recognises |
+| --- | --- |
+| 3×3 and replacing tiles | Bicycles, boats, bridges, buses, cars, chimneys, crosswalks, fire hydrants, motorcycles, mountains, palm trees, parking meters, stairs, taxis, tractors, traffic lights |
+| 4×4 | Bicycles, buses, chimneys, crosswalks, fire hydrants, motorcycles, parking meters, stairs, taxis, tractors, traffic lights |
+
+### hCaptcha
+
+The bundled hektCaptcha solver picks a model for each prompt and downloads it from `hekt-static.akmal.dev`. That address no longer exists (checked 28 December 2026), so hCaptcha challenges can't be solved until the models are hosted somewhere else. The checkbox is still clicked.
+
+### Cloudflare Turnstile
+
+Tries to click the checkbox if it can find one in the widget. It doesn't solve challenges or create tokens.
+
+### Not supported
+
+reCAPTCHA v3 and invisible scoring, audio challenges, and typed-text CAPTCHAs.
+
+<sub>Logos belong to their owners and only identify each service. hellProxy is not affiliated with or endorsed by them.</sub>
+
+## Install
 
 **From a release (recommended):**
 
@@ -53,7 +78,7 @@ git clone https://github.com/vrushal09/hellProxy.git
 
 Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder. No further configuration is needed.
 
-### Build and release
+## Build and release
 
 ```sh
 python scripts/package_extension.py --out dist
@@ -61,7 +86,7 @@ python scripts/package_extension.py --out dist
 
 This produces `dist/hellProxy-extension-v<version>.zip` without Chrome's local `_metadata` folder. Pushing a `v*` tag runs the **Build extension release** GitHub Actions workflow, verifies the tag matches `extension/manifest.json`'s `version`, builds the ZIP, and attaches it to a GitHub Release automatically. The workflow can also be run manually from the Actions tab to download the ZIP as an artifact.
 
-See [`extension/README.md`](extension/README.md) for settings defaults, permissions, cleanups, limitations and third-party notices.
+See [`extension/README.md`](extension/README.md) for default settings, permissions, limitations and third-party notices.
 
 ## Contributing
 
