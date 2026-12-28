@@ -173,7 +173,7 @@ body {
   opacity: 1;
 }
 
-/* Solved: the grid collapses and the horned checkbox takes its place. */
+/* Solved: the grid collapses and the horned h takes its place. */
 [data-state="solved"] .grid i {
   opacity: 0;
   transform: scale(0);

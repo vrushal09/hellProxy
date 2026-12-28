@@ -18,23 +18,23 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
-# --- Mark: a CAPTCHA checkbox that grew horns -------------------------------
+# --- Mark: a lowercase h that grew horns ------------------------------------
 MARK = """
-X..............X
-XX............XX
-XX............XX
-XXX..........XXX
-.XXXXXXXXXXXXXX.
-.XXXXXXXXXXXXXX.
-.XXXXXXXXXXX..X.
-.XXXXXXXXXX..XX.
-.XXXXXXXXX..XXX.
-.XX..XXXX..XXXX.
-.XXX..XX..XXXXX.
-.XXXX....XXXXXX.
-.XXXXX..XXXXXXX.
-.XXXXXXXXXXXXXX.
-..XXXXXXXXXXXX..
+X...............
+XX..............
+XXX............X
+XXXX..........XX
+XXXX..........XX
+XXXX.........XXX
+XXXX.XXXXXXXXXX.
+XXXXXXXXXXXXXXX.
+XXXXXXXXXXXXXXX.
+XXXXX......XXXX.
+XXXX.......XXXX.
+XXXX.......XXXX.
+XXXX.......XXXX.
+XXXX.......XXXX.
+XXXX.......XXXX.
 """
 
 # --- Wordmark: 2px stroke, x-height 8, ascender 4, descender 3 --------------
@@ -121,34 +121,25 @@ def flames(h, w, reach):
 
 
 # --- Hero: the mark modelled as a solid, ray-marched and dithered -----------
-def tick(x, y):
-    def stroke(a, b):
-        a, b = np.array(a), np.array(b)
-        ab = b - a
-        t = np.clip(((x - a[0]) * ab[0] + (y - a[1]) * ab[1]) / (ab @ ab), 0, 1)
-        return np.hypot(x - a[0] - t * ab[0], y - a[1] - t * ab[1]) - 0.135
-
-    return np.minimum(stroke((-0.52, -0.34), (-0.16, -0.68)),
-                      stroke((-0.16, -0.68), (0.54, 0.06)))
-
-
 def sdf(p):
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
 
-    def box(px, py, pz, b, r):
-        q = np.stack([abs(px) - b[0], abs(py) - b[1], abs(pz) - b[2]], -1) + r
+    def box(x0, x1, y0, y1, r=0.1):
+        q = np.stack([abs(x - (x0 + x1) / 2) - (x1 - x0) / 2,
+                      abs(y - (y0 + y1) / 2) - (y1 - y0) / 2, abs(z) - 0.42], -1) + r
         return (np.linalg.norm(np.maximum(q, 0), axis=-1)
                 + np.minimum(q.max(-1), 0) - r)
 
-    d = box(x, y + 0.34, z, (0.92, 0.74, 0.5), 0.14)
-    ax = abs(x)
-    for t in np.linspace(0, 1, 26):  # horns: spheres tapering along a curve
-        cx = 0.62 + 0.52 * np.sin(t * 1.9)
-        cy = 0.24 + 1.02 * t ** 1.15
-        r = 0.31 * (1 - t) ** 0.75 + 0.015
-        d = np.minimum(d, np.sqrt((ax - cx) ** 2 + (y - cy) ** 2 + z ** 2) - r)
-
-    return np.maximum(d, -np.maximum(tick(x, y), 0.26 - z))
+    d = box(-0.92, -0.36, -1.08, 0.5)  # ascender
+    d = np.minimum(d, box(-0.92, 0.86, -0.3, 0.24))  # shoulder
+    d = np.minimum(d, box(0.3, 0.86, -1.08, 0.24))  # right leg
+    for x0, y0, lean, rise in ((-0.64, 0.36, -0.42, 0.94), (0.58, 0.1, 0.46, 0.96)):
+        for t in np.linspace(0, 1, 26):  # horns: spheres tapering along a curve
+            cx = x0 + lean * np.sin(t * 1.6)
+            cy = y0 + rise * t ** 1.15
+            r = 0.29 * (1 - t) ** 0.75 + 0.015
+            d = np.minimum(d, np.sqrt((x - cx) ** 2 + (y - cy) ** 2 + z ** 2) - r)
+    return d
 
 
 def hero(n):
@@ -174,8 +165,6 @@ def hero(n):
     lum = 0.14 + 0.80 * np.clip(nrm @ light, 0, 1) ** 1.25
     lum += 0.16 * (p[..., 1] - p[..., 0] * 0.6)  # falloff, so flat faces shade
     lum = np.clip(lum, 0.06, 1)
-    hole = (tick(p[..., 0], p[..., 1]) < 0.01) & (p[..., 2] > 0.2)
-    lum = np.where(hole, 0, lum)
     return np.where(hit, lum, np.nan)
 
 
