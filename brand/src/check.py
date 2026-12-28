@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as tmp:
             same = False
         elif new.suffix == ".png":
             same = png(old) == png(new)
+        elif new.suffix == ".gif":
+            same = old.read_bytes() == new.read_bytes()
         else:
             same = old.read_text("utf-8") == new.read_text("utf-8")
         print("ok   " if same else "STALE", name.as_posix())
