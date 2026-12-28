@@ -11,7 +11,7 @@ folder is intentionally empty for now.
 | Solver | Files | What it does |
 | --- | --- | --- |
 | **reCAPTCHA** (local ONNX) | `captcha/recaptcha.js`, `captcha/recaptcha_ai.js`, `captcha/phash-browser.js`, `eventhook*`, `models/type.onnx`, `models/grid.onnx`, `models/grid.meta.json`, `libs/onnxruntime-web/*` | Auto-opens the checkbox and solves 3x3, 4x4, and 1x1 image challenges with WASM ONNX inference. Uses English challenge text via the `rules.json` DNR rule. No upload, SQLite cache, report endpoint, or telemetry. |
-| **hCaptcha** | `hcaptcha.js`, `models/*.ort`, `dist/ort-wasm*.wasm` | Bundled hektCaptcha hCaptcha solver (auto-open + auto-solve). Local MobileOne classifier and YOLO graphs; per-class models are fetched from `hekt-static.akmal.dev` as in the original build. |
+| **hCaptcha** | `hcaptcha.js`, `models/hcaptcha-models.mjs`, `background.js`, `libs/onnxruntime-web/*` | Auto-opens the checkbox and solves image grid and multiple choice challenges with WASM ONNX inference. The background worker downloads the classifier for each prompt from the `QIN2DIM/hcaptcha-challenger` GitHub release and caches it. A copy in `models/hcaptcha-local/` takes precedence. |
 | **OOCL / CargoSmart rotation puzzle** | `oocl/oocl-solver.mjs`, `oocl/oocl-logo-mask.png`, `content/oocl.js`, `content/oocl-bridge.js` | Browser port of the local OpenCV/NumPy engine from `ciffitrack`. Composites the widget canvases, reads the disk geometry from the overlay canvas alpha, estimates the rotation by polar FFT correlation against the logo mask, and drags the slider along a human-like path. Refuses to drag when `status` is `needs_review`. |
 | **Cloudflare Turnstile helper** | `content/turnstile.js` | Clicks a visible Turnstile checkbox inside `challenges.cloudflare.com` frames. It waits for the site's own token and never fabricates one. |
 
@@ -21,10 +21,9 @@ folder is intentionally empty for now.
 | --- | --- | --- |
 | reCAPTCHA | 3x3 and dynamic 1x1 tiles | `type.onnx`, 100 px tiles, 16 object classes, one threshold per class |
 | reCAPTCHA | 4x4 | `grid.onnx` (EfficientNet-B1), 450 px image, 11 object classes, one threshold per class and cell |
-| hCaptcha | `CLASSIFY` (image grid) | MobileOne features, then a downloaded classifier for the prompt |
-| hCaptcha | `NESTED_CLASSIFY` (image grid) | Tries a downloaded list of classifiers in order |
+| hCaptcha | `CLASSIFY` (image grid) | Downloaded classifier for the prompt, 64 px tiles |
 | hCaptcha | `MULTI_CHOICE` | Scores every answer with its own classifier and picks the best |
-| hCaptcha | `BOUNDING_BOX` (click the object) | Downloaded YOLOv5 detector, then bundled NMS |
+| hCaptcha | `BOUNDING_BOX` (click the object) | Not supported; refreshes the challenge |
 | OOCL | Rotation slider | Logo correlation; drags only at overlap >= 0.65 and margin >= 0.015 |
 | Turnstile | Visible checkbox | One simulated click per checkbox element |
 
@@ -86,8 +85,8 @@ worker on install/startup:
   acknowledged without storing images or logs.
 - Removed the popup UI and popup-only Gemini OCR/slider helpers so the extension
   is purely automatic and icon-only.
-- Kept only hektCaptcha's hCaptcha content script and assets. Its separate
-  reCAPTCHA bundle (`recaptcha.js` / `recaptcha-visibility.js`) is omitted so
+- Replaced hektCaptcha's hCaptcha script, whose model host went offline, with
+  our own. Its separate reCAPTCHA bundle (`recaptcha.js` / `recaptcha-visibility.js`) is omitted so
   it cannot compete with the local Raptor reCAPTCHA solver.
 - OOCL solving is done entirely in the page/browser with the bundled mask
   template; no Python process or local server is required.
@@ -97,14 +96,14 @@ worker on install/startup:
 ```
 extension/
   manifest.json           MV3 manifest, permissions, DNR rules
-  background.js           defaults, RPC/KV compatibility (no network/server)
+  background.js           defaults, RPC/KV compatibility, hCaptcha model downloads
   rules.json              forces hl=en-US on reCAPTCHA sub-frames
   captcha/                Raptor reCAPTCHA content scripts + local AI module
   eventhook/              MAIN-world click/input hook for reCAPTCHA frames
-  hcaptcha.js             hektCaptcha hCaptcha content script
-  models/                 reCAPTCHA ONNX + hCaptcha ORT models
-  libs/onnxruntime-web/   ONNX Runtime Web for reCAPTCHA
-  dist/                   ONNX Runtime WASM for hCaptcha
+  hcaptcha.js             hCaptcha content script
+  models/                 reCAPTCHA models + hCaptcha model index
+  libs/onnxruntime-web/   ONNX Runtime Web for reCAPTCHA and hCaptcha
+  dist/                   ONNX Runtime WASM from the old hCaptcha build (unused)
   oocl/                   JS puzzle engine + logo mask
   content/                OOCL and Turnstile content scripts
 ```
@@ -114,15 +113,14 @@ extension/
 - `storage`: local defaults for the bundled solvers.
 - `declarativeNetRequest`: adds `hl=en-US` to reCAPTCHA sub-frame requests so
   the English task labels match the bundled models.
-- Host access: reCAPTCHA frames, hCaptcha frames, `hekt-static.akmal.dev`
-  (class model downloads), Cloudflare Turnstile frames, and OOCL/CargoSmart
+- Host access: reCAPTCHA frames, hCaptcha frames, `github.com` and its
+  release download hosts (hCaptcha models), Cloudflare Turnstile frames, and OOCL/CargoSmart
   pages for the rotation puzzle content script.
 
 ## Limitations
 
-- **hCaptcha solving is currently broken.** Every task needs files from
-  `hekt-static.akmal.dev`, which no longer resolves in DNS (checked
-  2026-12-28). Only the checkbox click still runs.
+- hCaptcha models are remote. If GitHub is unavailable or no model matches a
+  prompt, the challenge is refreshed instead of solved.
 - reCAPTCHA support covers v2 image grids (3x3, 4x4, dynamic 1x1); it does not
   solve invisible/v3 score challenges.
 - OOCL geometry uses the overlay canvas alpha; if the widget changes its DOM
