@@ -125,14 +125,13 @@
 <section class="block" id="supported">
   <h2>Supported CAPTCHAs</h2>
   <ul class="support">
-    <li><img src="assets/recaptcha.svg" alt="" width="36" height="36"><h3>reCAPTCHA v2</h3><p>Checkbox, 3×3 grids, replacing tiles and 4×4 grids.</p></li>
-    <li><img src="assets/hcaptcha.png" alt="" width="36" height="36"><h3>hCaptcha</h3><p>Checkbox, image grids and multiple choice.</p></li>
-    <li><img src="assets/cloudflare.svg" alt="" width="36" height="36"><h3>Cloudflare Turnstile</h3><p>Clicks the visible checkbox. It doesn't solve challenges or create tokens.</p></li>
+    <li><img src="assets/recaptcha.svg" alt="" width="24" height="24"><span>reCAPTCHA v2</span><small>Image grids</small></li>
+    <li><img src="assets/hcaptcha.png" alt="" width="24" height="24"><span>hCaptcha</span><small>Image challenges</small></li>
+    <li><img src="assets/cloudflare.svg" alt="" width="24" height="24"><span>Cloudflare Turnstile</span><small>Checkbox click only</small></li>
   </ul>
-  <p class="fine">Not supported: reCAPTCHA v3, invisible scoring, audio challenges and typed-text CAPTCHAs.</p>
 </section>
 
-<section class="block faq" id="faq">
+<section class="block pair faq" id="faq">
   <h2>Questions</h2>
   <div class="accordion">
     <div class="item open">
@@ -142,6 +141,10 @@
     <div class="item">
       <h3><button type="button" aria-expanded="false" aria-controls="answer-5">Are my CAPTCHA images uploaded?</button></h3>
       <div class="answer" id="answer-5"><p>No. Images are classified on your device. For hCaptcha, the extension downloads models from GitHub and keeps them for next time.</p></div>
+    </div>
+    <div class="item">
+      <h3><button type="button" aria-expanded="false" aria-controls="answer-8">What isn't supported?</button></h3>
+      <div class="answer" id="answer-8"><p>reCAPTCHA v3, invisible scoring, audio challenges and typed-text CAPTCHAs. For Turnstile, hellProxy only clicks the visible checkbox.</p></div>
     </div>
     <div class="item">
       <h3><button type="button" aria-expanded="false" aria-controls="answer-6">Which browsers work?</button></h3>

@@ -76,7 +76,7 @@ h3 { font-size: 17px; font-weight: 500; }
 h1 { max-width: 15em; margin: 12px auto 16px; font-size: 52px; line-height: 1.08; }
 /* Drawn in the wordmark's lettering, at a whole number of pixels per block. The text stays for search and screen readers. */
 .pixel-word { position: relative; display: inline-block; }
-.pixel-word span { position: absolute; opacity: 0; }
+.pixel-word span { position: absolute; opacity: 0; font-size: 1px; }
 .pixel-word svg { display: block; width: 204px; height: 36px; fill: currentColor; shape-rendering: crispEdges; }
 .lede { max-width: 29em; margin: 0 auto; font-size: 17px; color: var(--soft); text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
@@ -157,12 +157,15 @@ code { font-family: var(--mono); font-size: .92em; color: var(--fg); overflow-wr
 .bar { height: 16px; background: linear-gradient(var(--fg) 0 0) 0 0 / calc(var(--n) / 16 * 100%) 100% no-repeat, var(--rule); mask: linear-gradient(90deg, #000 calc(100% - 2px), transparent 0) 0 0 / calc(100% / 16) 100%; }
 
 .block { padding: 96px 48px 0; scroll-margin-top: 0; }
-.support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 36px; }
-.support h3 { margin: 16px 0 4px; }
-.support img { object-fit: contain; }
-.support p, .fine { color: var(--soft); font-size: 15px; }
-.fine { margin-top: 32px; }
-.faq { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding-bottom: 96px; }
+.pair { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+/* One strip between the page's guide lines. */
+#supported { padding-inline: 0; text-align: center; }
+.support { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-block: 1px solid var(--rule); }
+.support li { display: grid; justify-items: center; padding: 36px 16px 32px; font-weight: 500; }
+.support li + li { border-left: 1px solid var(--rule); }
+.support img { width: 40px; height: 40px; margin-bottom: 14px; object-fit: contain; }
+.support small { font-size: 14px; font-weight: 400; color: var(--soft); }
+.faq { padding-bottom: 96px; }
 .faq .item { border-bottom: 1px solid var(--rule); }
 .faq button { justify-content: space-between; gap: 16px; padding: 16px 0; }
 /* A plus whose upright folds away. */
@@ -193,9 +196,8 @@ footer { background: var(--shade); border-top: 1px solid var(--rule); position: 
   .pixel-word svg { width: 136px; height: 24px; }
   .stack { grid-template-columns: 1fr 1fr; padding: 48px 24px; }
   .iso { grid-column: 1 / -1; grid-row: 1; margin: 0 auto; }
-  .panel, .faq { grid-template-columns: 1fr; }
-  .faq { gap: 16px; }
-  .support { grid-template-columns: 1fr; gap: 28px; }
+  .panel, .pair { grid-template-columns: 1fr; }
+  .pair { gap: 16px; }
   .block { padding-inline: 24px; }
 }
 @media (max-width: 700px) {
@@ -214,6 +216,11 @@ footer { background: var(--shade); border-top: 1px solid var(--rule); position: 
   .nav nav a:first-child { border-top: 0; }
 }
 @media (max-width: 600px) {
+  .support { grid-template-columns: 1fr; }
+  .support li { grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; justify-items: start; padding: 16px 24px; font-size: 15px; text-align: left; }
+  .support small { font-size: 13px; }
+  .support li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  .support img { width: 28px; height: 28px; margin: 0; }
   .iso { width: 312px; }
   .hero { padding: 48px 20px; }
   .claims { font-size: 13px; }

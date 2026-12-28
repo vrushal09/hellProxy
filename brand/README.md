@@ -2,7 +2,7 @@
 
 <img src="logo/icon.svg" alt="hellProxy icon" width="96">
 
-**The mark** is a CAPTCHA checkbox that grew horns, already ticked. **The colour** is Styx violet, named after the river at the edge of the underworld. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
+**The mark** is the h of hellProxy with horns. **The colour** is Styx violet, named after the river at the edge of the underworld. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
 
 ## Files
 
