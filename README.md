@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <b>100% local processing. Zero recurring costs.</b>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A584FF?style=flat-square&labelColor=10071F" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/status-early%20development-A584FF?style=flat-square&labelColor=10071F" alt="Status: early development">
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-A584FF?style=flat-square&labelColor=10071F" alt="Pull requests welcome"></a>
@@ -19,7 +23,14 @@
 
 hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recognition models inside your browser. It needs no API key, paid solving service or backend. It also clicks visible Cloudflare Turnstile checkboxes.
 
-**Jump to:** [Website](https://vrushal09.github.io/hellProxy/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy/hcaptcha-solver/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
+**Jump to:** [Why hellProxy](#why-hellproxy) · [Website](https://vrushal09.github.io/hellProxy/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy/hcaptcha-solver/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
+
+## Why hellProxy
+
+- **100% local processing.** Every CAPTCHA is solved in your browser, on your own device. Your CAPTCHA images are never sent to a solving service.
+- **Zero recurring costs.** No subscription, credits or fee per CAPTCHA, however many you solve. There is no API key to buy and no server to run.
+
+The reCAPTCHA models come with the extension. The hCaptcha solver downloads each model from GitHub the first time it needs it, for free, then runs it on your device.
 
 ## Structure
 
