@@ -86,6 +86,8 @@ python scripts/package_extension.py --out dist
 
 This produces `dist/hellProxy-extension-v<version>.zip` without Chrome's local `_metadata` folder. Pushing a `v*` tag runs the **Build extension release** GitHub Actions workflow, verifies the tag matches `extension/manifest.json`'s `version`, builds the ZIP, and attaches it to a GitHub Release automatically. The workflow can also be run manually from the Actions tab to download the ZIP as an artifact.
 
+To publish on the Chrome Web Store, with automatic updates, follow [`docs/CHROME_WEB_STORE.md`](docs/CHROME_WEB_STORE.md).
+
 See [`extension/README.md`](extension/README.md) for default settings, permissions, limitations and third-party notices.
 
 ## Contributing

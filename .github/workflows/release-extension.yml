@@ -47,3 +47,28 @@ jobs:
           else
             gh release create "$tag" "$zip" --title "hellProxy $tag" --generate-notes --latest
           fi
+
+  # Skipped until the CWS_EXTENSION_ID variable exists. See docs/CHROME_WEB_STORE.md.
+  webstore:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v') && vars.CWS_EXTENSION_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: '3.13' }
+      - name: Download extension artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: hellProxy-extension
+          path: dist
+      - name: Submit to the Chrome Web Store
+        env:
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ vars.CWS_EXTENSION_ID }}
+          CWS_SERVICE_ACCOUNT_KEY: ${{ secrets.CWS_SERVICE_ACCOUNT_KEY }}
+        run: python scripts/publish_webstore.py dist/*.zip
