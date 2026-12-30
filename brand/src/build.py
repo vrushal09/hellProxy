@@ -80,6 +80,19 @@ XXXX.........XXXX
 .......XXX.......
 """
 
+# The demon again, small enough to sit in a line of small text
+TRIGON_SMALL = """
+X.........X
+XX.......XX
+.XX.XXX.XX.
+.XXXX.XXXX.
+.XXXXXXXXX.
+.X..XXX..X.
+.XXXXXXXXX.
+..XX.X.XX..
+...XXXXX...
+"""
+
 # --- Small text: 5x7, one hex row per line, bit 4 is the left pixel ---------
 SMALL = {
     "a": (0, 0, 14, 1, 15, 17, 15), "b": (16, 16, 30, 17, 17, 17, 30),
@@ -438,15 +451,13 @@ def main():
 
     # README banner, 2000 x 520
     front = np.zeros((130, 500, 3), np.uint8)
-    stamp(front, scale(word, 3), 28, 22, INK)
-    stamp(front, small("open-source captcha solver"), 29, 74, INK)
-    stamp(front, small("by mehta vrushal"), 29, 87, INK)
-    # "powered by", the trigon logo and its version, on one baseline
-    model = wordmark("trigon")
-    stamp(front, small("powered by"), 29, 106, INK)
-    stamp(front, bitmap(TRIGON_MARK), 93, 100, INK)
-    stamp(front, model, 114, 101, INK)
-    stamp(front, small(MODEL_VERSION), 118 + model.shape[1], 106, INK)
+    stamp(front, scale(word, 3), 28, 26, INK)
+    stamp(front, small("open-source captcha solver"), 29, 80, INK)
+    stamp(front, small("by mehta vrushal"), 29, 92, INK)
+    # Set apart from the two lines above: our model, with its mark in the line
+    stamp(front, small("powered by"), 29, 108, INK)
+    stamp(front, bitmap(TRIGON_SMALL), 95, 106, INK)
+    stamp(front, small(f"trigon {MODEL_VERSION}"), 110, 108, INK)
     img = canvas(130, 500)
     solid = front.any(-1, keepdims=True)
     img = np.where(solid, front, img)
