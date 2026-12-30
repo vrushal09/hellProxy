@@ -1,25 +1,26 @@
 
 const DEBUG = false;
 
+// Cutoffs for models/type.onnx, chosen on real 3x3 grids. See training/README.md.
 const THR = {
   type : {
       default       : 0.50,
-      hydrants      : 0.144,
-      bridges       : 0.629,
-      boats         : 0.13,
-      cars          : 0.205,
-      crosswalks    : 0.61,
-      taxi          : 0.386,
-      bicycles      : 0.423,
-      trafficlights : 0.331,
-      motorcycles   : 0.273,
-      stairs        : 0.168,
-      mountains     : 0.25,
-      tractors      : 0.39,
-      buses         : 0.535,
-      palm          : 0.446,
-      parkingmeter  : 0.126,
-      chimney       : 0.222, 
+      hydrants      : 0.94,
+      bridges       : 0.57,
+      boats         : 0.94,
+      cars          : 0.36,
+      crosswalks    : 0.95,
+      taxi          : 0.95,
+      bicycles      : 0.81,
+      trafficlights : 0.91,
+      motorcycles   : 0.86,
+      stairs        : 0.95,
+      mountains     : 0.95,
+      tractors      : 0.95,
+      buses         : 0.79,
+      palm          : 0.48,
+      parkingmeter  : 0.95,
+      chimney       : 0.78, 
   },
 };
 

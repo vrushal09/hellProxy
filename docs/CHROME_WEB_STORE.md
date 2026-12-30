@@ -27,7 +27,7 @@ violations can get the developer account suspended.
 
 | Problem | What to do |
 | --- | --- |
-| The licence of the reCAPTCHA solver and models, which come from the Raptor extension, isn't recorded | Get permission or confirm the licence. The store bans copying other developers' work |
+| The reCAPTCHA solver and 4×4 model come from the Raptor extension | They are MIT licensed. Keep the notice in `THIRD_PARTY_NOTICES.md`, and say so if a reviewer asks. The store bans copying other developers' work |
 | `models/*.ort` and `dist/` are unused, and the `.ort` weights may be GPL-3.0 | Delete them. This also makes the ZIP smaller |
 | hCaptcha models are downloaded from GitHub at runtime | Remote files [must not contain logic][mv3]. Explain that they are model data run by the bundled runtime, or bundle the ones you need |
 | `web_accessible_resources` is open to `<all_urls>` | Limit it to the CAPTCHA sites the extension runs on |

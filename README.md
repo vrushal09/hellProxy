@@ -26,7 +26,7 @@
 
 hellProxy is a reCAPTCHA solver and hCaptcha solver that runs ONNX image recognition models inside your browser. It needs no API key, paid solving service or backend. It also clicks visible Cloudflare Turnstile checkboxes.
 
-**Jump to:** [Why hellProxy](#why-hellproxy) · [Website](https://vrushal09.github.io/hellProxy-captcha-solver/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy-captcha-solver/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy-captcha-solver/hcaptcha-solver/) · [Turnstile auto clicker](https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/) · [Compare solvers](https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/) · [Supported CAPTCHAs](#supported-captchas) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
+**Jump to:** [Why hellProxy](#why-hellproxy) · [Website](https://vrushal09.github.io/hellProxy-captcha-solver/) · [reCAPTCHA v2 solver](https://vrushal09.github.io/hellProxy-captcha-solver/recaptcha-solver/) · [hCaptcha solver](https://vrushal09.github.io/hellProxy-captcha-solver/hcaptcha-solver/) · [Turnstile auto clicker](https://vrushal09.github.io/hellProxy-captcha-solver/turnstile-solver/) · [Compare solvers](https://vrushal09.github.io/hellProxy-captcha-solver/open-source-captcha-solvers/) · [Supported CAPTCHAs](#supported-captchas) · [Accuracy](#accuracy) · [Install](#install) · [FAQ](#faq) · [Contributing](#contributing)
 
 ## Why hellProxy
 
@@ -43,6 +43,7 @@ hellProxy/
 ├── server/      Intentionally empty for now
 ├── scripts/     Release packaging script
 ├── website/     Project website, deployed to GitHub Pages
+├── training/    Notebook that trains our reCAPTCHA model, and the plan for the next one
 ├── docs/        Provider logos used in this README
 ├── .github/     CI and automatic extension release workflows
 └── brand/       Logo, banner, icons and guidelines
@@ -62,7 +63,10 @@ The Manifest V3 extension lives in [`extension/`](extension/README.md). It has n
 
 ### reCAPTCHA v2
 
-Two bundled ONNX models read the tiles, and no image leaves your browser. One handles 3×3 grids and the other handles 4×4.
+Two bundled ONNX models read the tiles, and no image leaves your browser.
+
+- **3×3 grids:** our own model, trained on openly licensed photos to give the same answers as [Raptor's](extension/THIRD_PARTY_NOTICES.md) model. At 16 MB, it is about 40% smaller than the one it replaces.
+- **4×4 grids:** Raptor's model. Ours isn't as good yet, so [it's next](training/PLAN.md).
 
 | Grid | Objects it recognises |
 | --- | --- |
@@ -82,6 +86,19 @@ Tries to click the checkbox if it can find one in the widget. It doesn't solve c
 reCAPTCHA v3 and invisible scoring, audio challenges, and typed-text CAPTCHAs.
 
 <sub>Logos belong to their owners and only identify each service. hellProxy is not affiliated with or endorsed by them.</sub>
+
+## Accuracy
+
+Measured on 582 real reCAPTCHA grids from the public [recaptcha-67k](https://huggingface.co/datasets/bxding/recaptcha-67k) set. A grid counts only if every square is right.
+
+| Grid | Model in hellProxy | Whole grids right | Compared with |
+| --- | --- | --- | --- |
+| 3×3 (300 grids) | Ours | **about 76%** | 79% for Raptor's model, which it replaces |
+| 4×4 (282 grids) | Raptor's | **52%** | 45% for ours, so we kept Raptor's |
+
+When an answer is wrong, reCAPTCHA usually shows another challenge and hellProxy tries again.
+
+The 3×3 test covers buses, fire hydrants, bicycles, crosswalks and cars, plus one motorcycle grid. The other 10 objects haven't been tested on real grids. [How we trained and tested the model](training/README.md).
 
 ## Install
 
@@ -104,6 +121,8 @@ Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, 
 **Is this CAPTCHA solver free?** Yes. It is MIT licensed, with no API key, account or per-solve fee.
 
 **Are my CAPTCHA images uploaded?** No. Images are classified on your device. The hCaptcha solver downloads models from GitHub, but does not upload images.
+
+**How accurate is it?** On real test grids, it gets about 76% of 3×3 grids and 52% of 4×4 grids fully right on the first try. See [Accuracy](#accuracy).
 
 **Does it solve reCAPTCHA v3?** No. It supports reCAPTCHA v2 checkbox and image challenges only. See [Not supported](#not-supported).
 
