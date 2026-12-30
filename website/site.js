@@ -160,3 +160,20 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     thumb.classList.remove("drag");
   });
 }
+
+// For 48 hours after a release, a strip at the top announces it.
+(async () => {
+  const banner = document.querySelector(".release");
+  if (!banner) return;
+  try {
+    const response = await fetch("https://api.github.com/repos/vrushal09/hellProxy-captcha-solver/releases/latest");
+    if (!response.ok) return;
+    const { tag_name: tag, published_at: published, html_url: url } = await response.json();
+    if (!(Date.now() - Date.parse(published) < 48 * 60 * 60 * 1000)) return;
+    banner.querySelector("span").textContent = `hellProxy ${tag} is out. Download it`;
+    banner.href = url;
+    banner.hidden = false;
+  } catch {
+    // No banner if GitHub can't be reached.
+  }
+})();
