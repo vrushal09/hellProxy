@@ -79,6 +79,7 @@ h3 { font-size: 17px; font-weight: 500; }
 .release[hidden] { display: none; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 15px; }
 .eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--styx); }
+.eyebrow.plain::before { display: none; }
 h1 { max-width: 15em; margin: 12px auto 16px; font-size: 52px; line-height: 1.08; }
 /* Drawn in the wordmark's lettering, at a whole number of pixels per block. The text stays for search and screen readers. */
 .pixel-word { position: relative; display: inline-block; }
