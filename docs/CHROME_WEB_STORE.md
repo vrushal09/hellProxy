@@ -1,10 +1,10 @@
 # Publish hellProxy on the Chrome Web Store
 
-You publish the first version by hand. After that, pushing a version tag sends
-each new version to the store, and Chrome updates your users by itself.
+You publish the first version by hand. After that, every release is sent
+to the store, and Chrome updates your users by itself.
 
 ```
-you push a tag  ->  GitHub builds the ZIP  ->  store review  ->  Chrome updates users
+you merge to main  ->  GitHub builds the ZIP  ->  store review  ->  Chrome updates users
 ```
 
 Checked against Google's documentation on 28 December 2026.
@@ -140,29 +140,14 @@ if it leaks, delete it in Google Cloud and create a new one.
 
 ## 6. Release an update
 
-1. Raise `version` in `extension/manifest.json`, for example to `0.3.0`, and merge
-   it into `main` by pull request. The store needs a higher number every time.
-2. Tag the merged commit:
-
-```powershell
-git switch main
-```
-
-```powershell
-git pull
-```
-
-```powershell
-git tag v0.3.0
-```
-
-```powershell
-git push origin v0.3.0
-```
-
-The workflow publishes the GitHub release, uploads the same ZIP to the store and
+Merge your change into `main` by pull request. If it changes what ships, the
+workflow publishes a GitHub release, uploads the same ZIP to the store and
 submits it for review. A green run means **submitted**, not approved. The new
 version goes live when the review passes.
+
+The patch number goes up by itself. For a new minor or major version, raise
+`version` in `extension/manifest.json`, for example to `0.3.0`, in the same pull
+request.
 
 To stop automatic uploads:
 
@@ -191,7 +176,7 @@ and every few hours, and installs an update once the extension is idle.
 | `HTTP 400` on upload | Usually the version isn't higher than the last one. The message gives the reason |
 | Upload fails while a version is in review | Wait for the review, or cancel it in the dashboard |
 | Publishing fails after you change visibility | Publish once by hand with the new visibility, then use the workflow again |
-| The store step was skipped | `CWS_EXTENSION_ID` isn't set, or the run wasn't started by a version tag |
+| The store step was skipped | `CWS_EXTENSION_ID` isn't set, or the run made no release |
 | Rejected | The email names the policy. Fix it and raise the version, or use **Appeal** on the item's page |
 
 To retry after fixing a setting, choose **Re-run failed jobs** on the workflow run.

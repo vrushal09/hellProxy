@@ -19,7 +19,7 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
-MODEL = "trigon V4"  # our model, named on the banner
+MODEL_VERSION = "V4"  # of trigon, our model, shown on the banner
 FRAMES = 88  # of the animated banner
 
 # --- Mark: a lowercase h that grew horns ------------------------------------
@@ -78,6 +78,19 @@ XXXX.........XXXX
 ....XXXXXXXXX....
 .....XXXXXXX.....
 .......XXX.......
+"""
+
+# The demon again, small enough to sit in a line of small text
+TRIGON_SMALL = """
+X.........X
+XX.......XX
+.XX.XXX.XX.
+.XXXX.XXXX.
+.XXXXXXXXX.
+.X..XXX..X.
+.XXXXXXXXX.
+..XX.X.XX..
+...XXXXX...
 """
 
 # --- Small text: 5x7, one hex row per line, bit 4 is the left pixel ---------
@@ -439,9 +452,12 @@ def main():
     # README banner, 2000 x 520
     front = np.zeros((130, 500, 3), np.uint8)
     stamp(front, scale(word, 3), 28, 26, INK)
-    stamp(front, small("open-source captcha solver"), 29, 79, INK)
+    stamp(front, small("open-source captcha solver"), 29, 80, INK)
     stamp(front, small("by mehta vrushal"), 29, 92, INK)
-    stamp(front, small(f"powered by {MODEL}"), 29, 105, INK)
+    # Set apart from the two lines above: our model, with its mark in the line
+    stamp(front, small("powered by"), 29, 108, INK)
+    stamp(front, bitmap(TRIGON_SMALL), 95, 106, INK)
+    stamp(front, small(f"trigon {MODEL_VERSION}"), 110, 108, INK)
     img = canvas(130, 500)
     solid = front.any(-1, keepdims=True)
     img = np.where(solid, front, img)
