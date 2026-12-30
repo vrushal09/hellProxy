@@ -19,7 +19,7 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
-MODEL = "trigon V4"  # our model, named on the banner
+MODEL_VERSION = "V4"  # of trigon, our model, shown on the banner
 FRAMES = 88  # of the animated banner
 
 # --- Mark: a lowercase h that grew horns ------------------------------------
@@ -438,10 +438,15 @@ def main():
 
     # README banner, 2000 x 520
     front = np.zeros((130, 500, 3), np.uint8)
-    stamp(front, scale(word, 3), 28, 26, INK)
-    stamp(front, small("open-source captcha solver"), 29, 79, INK)
-    stamp(front, small("by mehta vrushal"), 29, 92, INK)
-    stamp(front, small(f"powered by {MODEL}"), 29, 105, INK)
+    stamp(front, scale(word, 3), 28, 22, INK)
+    stamp(front, small("open-source captcha solver"), 29, 74, INK)
+    stamp(front, small("by mehta vrushal"), 29, 87, INK)
+    # "powered by", the trigon logo and its version, on one baseline
+    model = wordmark("trigon")
+    stamp(front, small("powered by"), 29, 106, INK)
+    stamp(front, bitmap(TRIGON_MARK), 93, 100, INK)
+    stamp(front, model, 114, 101, INK)
+    stamp(front, small(MODEL_VERSION), 118 + model.shape[1], 106, INK)
     img = canvas(130, 500)
     solid = front.any(-1, keepdims=True)
     img = np.where(solid, front, img)
