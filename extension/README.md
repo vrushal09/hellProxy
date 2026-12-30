@@ -65,10 +65,14 @@ python scripts/package_extension.py --out dist
 It writes `dist/hellProxy-extension-v<version>.zip` with `manifest.json` at the
 ZIP root and excludes Chrome's generated `_metadata/` folder.
 
-Pushing a `v*` tag builds the same ZIP in the **Build extension release** GitHub
-Actions workflow and attaches it to a GitHub release automatically (the tag
-must match `manifest.json`'s `version`). The workflow can also be run manually
-from the Actions tab to download the ZIP as a workflow artifact.
+Merging a change to the extension into `main` publishes a GitHub release
+automatically, through the **Build extension release** workflow. It uses
+`manifest.json`'s `version` if that is higher than the newest release, and the
+next patch version otherwise. That version is set in the ZIP only, so the one in
+the repository can be behind. To start a new minor or major version, raise
+`version` in `manifest.json`. Pushing a `v*` tag that matches it also releases.
+The workflow can be run manually from the Actions tab to download the ZIP as a
+workflow artifact.
 
 ## Environment
 
