@@ -4,6 +4,8 @@
 
 **The mark** is the h of hellProxy with horns. **The colour** is Styx violet, named after the river at the edge of the underworld. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
 
+**trigon** is our reCAPTCHA model: a horned demon with three eyes. Write it in lowercase, followed by the version, as in **trigon V4**.
+
 ## Files
 
 | File | Use it for |
@@ -13,6 +15,9 @@
 | `logo/lockup-light.svg` | Mark and name on light backgrounds |
 | `logo/lockup-dark.svg` | Mark and name on dark backgrounds |
 | `logo/icon.svg` | App icon and avatar |
+| `logo/trigon-lockup-light.svg` | trigon logo on light backgrounds |
+| `logo/trigon-lockup-dark.svg` | trigon logo on dark backgrounds |
+| `logo/trigon-icon.svg` | trigon icon |
 | `icons/icon-*.png` | Extension icons and favicon |
 | `banner/banner.gif` | README header with burning flames, 2000 × 520 |
 | `banner/banner.png` | Still README header, shown when reduced motion is on |

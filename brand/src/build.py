@@ -19,6 +19,7 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
+MODEL = "trigon V4"  # our model, named on the banner
 FRAMES = 88  # of the animated banner
 
 # --- Mark: a lowercase h that grew horns ------------------------------------
@@ -44,6 +45,10 @@ XXXX.......XXXX.
 UP4 = "XX......\n" * 4
 O = ".XXXXXX.\nXXXXXXXX\n" + "XX....XX\n" * 4 + "XXXXXXXX\n.XXXXXX.\n"
 WORD = {  # glyph: (rows above x-height, bitmap)
+    "g": (0, ".XXXXXXX\nXXXXXXXX\n" + "XX....XX\n" * 4 + "XXXXXXXX\n.XXXXXXX\n......XX\nXXXXXXXX\nXXXXXXX.\n"),
+    "i": (4, "XX\nXX\n..\n..\n" + "XX\n" * 8),
+    "n": (0, "XXXXXXX.\nXXXXXXXX\n" + "XX....XX\n" * 6),
+    "t": (2, "XX....\n" * 2 + "XXXXXX\n" * 2 + "XX....\n" * 4 + "XXXXXX\n.XXXXX\n"),
     "h": (4, UP4 + "XXXXXXX.\nXXXXXXXX\n" + "XX....XX\n" * 6),
     "e": (0, ".XXXXXX.\nXXXXXXXX\nXX....XX\nXXXXXXXX\nXXXXXXXX\nXX......\nXXXXXXXX\n.XXXXXXX\n"),
     "l": (4, "XX\n" * 12),
@@ -53,6 +58,27 @@ WORD = {  # glyph: (rows above x-height, bitmap)
     "x": (0, "XX....XX\nXXX..XXX\n.XXXXXX.\n..XXXX..\n..XXXX..\n.XXXXXX.\nXXX..XXX\nXX....XX\n"),
     "y": (0, "XX....XX\n" * 6 + "XXXXXXXX\n.XXXXXXX\n......XX\nXXXXXXXX\nXXXXXXX.\n"),
 }
+
+# --- trigon, our model: a horned demon with three eyes ----------------------
+TRIGON_MARK = """
+X...............X
+XX.............XX
+XXX...........XXX
+XXXX.........XXXX
+.XXXX..XXX..XXXX.
+..XXXXXXXXXXXXX..
+..XXXXXX.XXXXXX..
+..XXXXX...XXXXX..
+..XXXXXX.XXXXXX..
+..X..XXXXXXX..X..
+..XX...XXX...XX..
+..XXXXXXXXXXXXX..
+...XX.......XX...
+...XXX.X.X.XXX...
+....XXXXXXXXX....
+.....XXXXXXX.....
+.......XXX.......
+"""
 
 # --- Small text: 5x7, one hex row per line, bit 4 is the left pixel ---------
 SMALL = {
@@ -65,6 +91,9 @@ SMALL = {
     "t": (8, 8, 30, 8, 8, 9, 6), "u": (0, 0, 17, 17, 17, 19, 13),
     "v": (0, 0, 17, 17, 17, 10, 4), "y": (0, 0, 17, 17, 17, 15, 1, 14),
     "-": (0, 0, 0, 14, 0, 0, 0), " ": (0,) * 7,
+    "d": (1, 1, 15, 17, 17, 17, 15), "w": (0, 0, 17, 17, 21, 21, 10),
+    "g": (0, 0, 15, 17, 17, 15, 1, 14), "i": (4, 0, 12, 4, 4, 4, 14),
+    "V": (17, 17, 17, 17, 17, 10, 4), "4": (2, 6, 10, 18, 31, 2, 2),
 }
 
 
@@ -368,13 +397,13 @@ def path_of(mask, ox=0, oy=0):
     return "".join(d)
 
 
-def svg(path, w, h, shapes, bg=None):
+def svg(path, w, h, shapes, bg=None, title="hellProxy"):
     body = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
     body += "".join(f'<path fill="{c}" d="{d}"/>' for c, d in shapes)
     (OUT / path).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
         f'width="{w * 8}" height="{h * 8}" shape-rendering="crispEdges" role="img">'
-        f"<title>hellProxy</title>{body}</svg>\n", encoding="utf-8", newline="\n")
+        f"<title>{title}</title>{body}</svg>\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -391,6 +420,14 @@ def main():
         svg(f"logo/lockup-{name}.svg", w, 18,
             [(m, path_of(mark)), (t, path_of(word, 21, 3))])
 
+    # trigon, the model. The version is left out so the logo outlives it.
+    trigon, name_ = bitmap(TRIGON_MARK), wordmark("trigon")
+    svg("logo/trigon-icon.svg", 24, 24, [(INK, path_of(trigon, 3, 3))], STYX, "trigon")
+    w = 17 + 5 + name_.shape[1]
+    for name, m, t in (("light", INK, INK), ("dark", STYX, ASH)):
+        svg(f"logo/trigon-lockup-{name}.svg", w, 17,
+            [(m, path_of(trigon)), (t, path_of(name_, 22, 1))], title="trigon")
+
     # Icons: the 16px one drops the padding so each pixel stays whole
     for size, n in ((16, 1), (32, 1), (48, 2), (128, 5), (512, 21)):
         img = np.empty((size, size, 3), np.uint8)
@@ -401,9 +438,10 @@ def main():
 
     # README banner, 2000 x 520
     front = np.zeros((130, 500, 3), np.uint8)
-    stamp(front, scale(word, 3), 28, 34, INK)
-    stamp(front, small("open-source captcha solver"), 29, 87, INK)
-    stamp(front, small("by mehta vrushal"), 29, 100, INK)
+    stamp(front, scale(word, 3), 28, 26, INK)
+    stamp(front, small("open-source captcha solver"), 29, 79, INK)
+    stamp(front, small("by mehta vrushal"), 29, 92, INK)
+    stamp(front, small(f"powered by {MODEL}"), 29, 105, INK)
     img = canvas(130, 500)
     solid = front.any(-1, keepdims=True)
     img = np.where(solid, front, img)

@@ -1,4 +1,4 @@
-# Training our reCAPTCHA model
+# Training trigon, our reCAPTCHA model
 
 This folder holds what made `extension/models/type.onnx`, the model hellProxy
 uses for 3×3 grids. The plan for the next model is in [`PLAN.md`](PLAN.md).

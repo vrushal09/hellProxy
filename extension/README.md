@@ -33,7 +33,7 @@ found).
 
 | Solver | Challenge | How it is answered |
 | --- | --- | --- |
-| reCAPTCHA | 3x3 and dynamic 1x1 tiles | `type.onnx` (our EfficientNet-B0, see [`training/`](../training/README.md)), 100 px tiles, 16 object classes, one threshold per class |
+| reCAPTCHA | 3x3 and dynamic 1x1 tiles | `type.onnx` (trigon V4, our EfficientNet-B0, see [`training/`](../training/README.md)), 100 px tiles, 16 object classes, one threshold per class |
 | reCAPTCHA | 4x4 | `grid.onnx` (Raptor's EfficientNet-B1), 450 px image, 11 object classes, one threshold per class and cell |
 | hCaptcha | `CLASSIFY` (image grid) | Downloaded classifier for the prompt, 64 px tiles |
 | hCaptcha | `MULTI_CHOICE` | Scores every answer with its own classifier and picks the best |
