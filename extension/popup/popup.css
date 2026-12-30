@@ -41,6 +41,20 @@ body {
   position: relative;
 }
 
+/* Shown only when a newer release can be downloaded. */
+.update {
+  display: block;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--ash);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.update[hidden] {
+  display: none;
+}
+
 /* Provider logo */
 .badge {
   flex: none;
