@@ -48,6 +48,8 @@ def main():
         for path, rel in iter_extension_files():
             zf.write(path, rel.as_posix())
             count += 1
+        # Marks a downloaded copy, so the popup can offer newer releases.
+        zf.writestr("release.json", "{}\n")
 
     if count == 0:
         raise SystemExit("No extension files found to package")

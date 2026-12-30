@@ -67,6 +67,7 @@ Needs Chrome 111 or newer. There is nothing to configure.
 | --- | --- |
 | **Your CAPTCHA images** | Never leave your device |
 | **hCaptcha models** | Downloaded from GitHub when first needed, then cached |
+| **Updates** | A downloaded copy asks GitHub for new versions when you open it |
 | **Cost** | Free, with no account or per-solve fee |
 
 ## More

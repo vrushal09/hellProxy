@@ -74,6 +74,12 @@ the repository can be behind. To start a new minor or major version, raise
 The workflow can be run manually from the Actions tab to download the ZIP as a
 workflow artifact.
 
+## Update notice
+
+A copy installed from a release ZIP asks GitHub for the newest release when you
+open the popup, at most once every six hours, and links to it if it is newer.
+GitHub sees your IP address. Chrome Web Store and source installs don't check.
+
 ## Environment
 
 The extension reads no environment variables and needs no `.env` file or API
