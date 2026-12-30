@@ -7,7 +7,7 @@
   let colour = {};
   function readColours() {
     const css = getComputedStyle(document.documentElement);
-    for (const name of ["styx", "ash", "face", "tint", "line", "flame"]) {
+    for (const name of ["styx", "depths", "ash", "face", "tint", "line", "flame"]) {
       const hex = parseInt(css.getPropertyValue(`--${name}`).trim().slice(1), 16);
       colour[name] = [hex >> 16, (hex >> 8) & 255, hex & 255];
     }
@@ -175,7 +175,8 @@
 
   // --- Flames --------------------------------------------------------------
   // The banner's dithered flames, in a quiet neutral.
-  // Still in the panel; in the footer (data-live) they drift, flicker and throw embers.
+  // Still in the panel; in the footer and the release strip (data-live) they drift,
+  // flicker and throw embers. On a Styx background they take the banner's colours.
   function drawFlames(target, time = 0) {
     const w = Math.ceil(target.clientWidth / 3), h = Math.ceil(target.clientHeight / 3);
     if (!w || !h) return;
@@ -184,6 +185,7 @@
       target.height = h;
     }
     const c = target.getContext("2d");
+    const [flame, ember] = "onStyx" in target.dataset ? ["depths", "ash"] : ["flame", "tint"];
     const image = c.createImageData(w, h);
     const put = (x, y, name) => {
       const i = (y * w + x) * 4;
@@ -198,7 +200,7 @@
       for (let y = Math.max(0, Math.floor(peak)); y < h; y++) {
         // Bands of heat climb through the flames.
         const heat = time ? Math.sin(y / 5 + time * 4 + Math.sin(x / 9) * 2) * 0.12 : 0;
-        if (dither(x, y, (y - peak) / (h - peak) * 0.95 + heat)) put(x, y, "flame");
+        if (dither(x, y, (y - peak) / (h - peak) * 0.95 + heat)) put(x, y, flame);
       }
     }
     if (time) {
@@ -207,7 +209,7 @@
         const x = Math.round((n * 61.8) % w + Math.sin(time * 1.5 + n) * 3);
         const y = Math.round(h * (0.85 - life * 0.85));
         // Embers fade by blinking out near the top.
-        if (x >= 0 && x < w && y >= 0 && (life < 0.7 || Math.floor(time * 8 + n) % 2)) put(x, y, "tint");
+        if (x >= 0 && x < w && y >= 0 && (life < 0.7 || Math.floor(time * 8 + n) % 2)) put(x, y, ember);
       }
     }
     c.putImageData(image, 0, 0);
@@ -216,25 +218,27 @@
   const flames = [...document.querySelectorAll(".flames")];
   const resized = new ResizeObserver((entries) => entries.forEach((entry) => drawFlames(entry.target)));
 
-  const live = document.querySelector(".flames[data-live]");
-  let burning = false, lastFlame = 0;
-  function burn(now) {
-    if (!burning || still.matches) return;
-    if (now - lastFlame >= 80) {
-      lastFlame = now;
-      drawFlames(live, now / 1000);
-    }
-    requestAnimationFrame(burn);
+  // Each live canvas burns only while it is on screen.
+  for (const live of document.querySelectorAll(".flames[data-live]")) {
+    let burning = false, lastFlame = 0;
+    const burn = (now) => {
+      if (!burning || still.matches) return;
+      if (now - lastFlame >= 80) {
+        lastFlame = now;
+        drawFlames(live, now / 1000);
+      }
+      requestAnimationFrame(burn);
+    };
+    new IntersectionObserver(([entry]) => {
+      const was = burning;
+      burning = entry.isIntersecting;
+      if (burning && !was) requestAnimationFrame(burn);
+    }).observe(live);
+    still.addEventListener("change", () => {
+      if (still.matches) drawFlames(live);
+      else if (burning) requestAnimationFrame(burn);
+    });
   }
-  new IntersectionObserver(([entry]) => {
-    const was = burning;
-    burning = entry.isIntersecting;
-    if (burning && !was) requestAnimationFrame(burn);
-  }).observe(live);
-  still.addEventListener("change", () => {
-    if (still.matches) drawFlames(live);
-    else if (burning) requestAnimationFrame(burn);
-  });
 
   function redraw() {
     readColours();

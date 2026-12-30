@@ -170,7 +170,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     if (!response.ok) return;
     const { tag_name: tag, published_at: published, html_url: url } = await response.json();
     if (!(Date.now() - Date.parse(published) < 48 * 60 * 60 * 1000)) return;
-    banner.textContent = `hellProxy ${tag} is out. Download it`;
+    banner.querySelector("span").textContent = `hellProxy ${tag} is out. Download it`;
     banner.href = url;
     banner.hidden = false;
   } catch {
