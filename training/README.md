@@ -7,7 +7,7 @@ This folder holds what made the two models hellProxy uses:
 | File | What it is |
 | --- | --- |
 | `tile_model.ipynb` | Version 5. Downloads the photos, trains both models and tests them. Its 3×3 model is the one we use |
-| `grid_model.ipynb` | Version 6. Trains the 4×4 model we use, starting from version 5 |
+| `grid_model.ipynb` | Version 7. Trains the 4×4 model we use, starting from [version 6](https://github.com/vrushal09/hellProxy-captcha-solver/blob/ceba89f/training/grid_model.ipynb) |
 | `PHOTO_CREDITS.csv` | Author, source page and licence of every photo used |
 | `PLAN.md` | What we'll improve next, and when a new model is good enough to ship |
 
@@ -21,7 +21,10 @@ This folder holds what made the two models hellProxy uses:
   marked which squares show each object. Raptor's 4×4 model answered for objects
   SAM 3 wasn't asked about, and squares where the two disagreed counted less.
 - **Models:** EfficientNet-B0 on 100 px tiles with 16 objects, and
-  EfficientNet-B1 on the whole 450 px picture with 11 objects.
+  EfficientNet-B1 on the whole 450 px picture with 11 objects. Version 7 of the
+  4×4 model also uses a finer 29×29 view of the picture.
+
+Together they are released as **trigon V7**. Its 3×3 model is the same as in V4.
 
 The licences are in
 [`THIRD_PARTY_NOTICES.md`](../extension/THIRD_PARTY_NOTICES.md).
@@ -35,7 +38,7 @@ grids whose answers were checked by an AI reviewer.
 | Whole grids right | Ours | Raptor |
 | --- | --- | --- |
 | 3×3, 300 grids | about 76% | 79% |
-| 4×4, 282 grids | about 56% | 52% |
+| 4×4, 282 grids | 59% | 52% |
 
 | 3×3 object | Grids | Ours | Raptor |
 | --- | --- | --- | --- |
@@ -47,18 +50,23 @@ grids whose answers were checked by an AI reviewer.
 
 | 4×4 object | Grids | Ours | Raptor |
 | --- | --- | --- | --- |
-| Motorcycles | 86 | 47% | 28% |
-| Bicycles | 58 | 69% | 57% |
-| Buses | 51 | 67% | 71% |
-| Traffic lights | 48 | 56% | 56% |
-| Stairs | 18 | 39% | 61% |
-| Crosswalks | 12 | 67% | 58% |
-| Fire hydrants | 7 | 86% | 86% |
+| Motorcycles | 86 | 45% | 28% |
+| Bicycles | 58 | 67% | 57% |
+| Buses | 51 | 65% | 71% |
+| Traffic lights | 48 | 58% | 56% |
+| Stairs | 18 | 44% | 61% |
+| Crosswalks | 12 | 75% | 58% |
+| Fire hydrants | 7 | 100% | 86% |
 | Taxis | 2 | 100% | 100% |
 
-The 4×4 object scores are for the shipped model on all 282 grids, so they are
-slightly flattering (see below). With this few grids, luck can move the overall
-score by about 6 points.
+| 4×4 squares | Ours | Raptor |
+| --- | --- | --- |
+| Missed | 8.7% | 15.7% |
+| Extra | 2.6% | 1.8% |
+
+With this few grids, luck can move the overall score by about 6 points. Version 6
+scored 58% on the same grids after tuning on them, so version 7 is not clearly
+better than version 6.
 
 ### 3×3 cutoffs
 
@@ -77,19 +85,14 @@ reproduce them.
 
 ### 4×4 tuning
 
-The version 6 notebook gave 56.4% with 3.4% extra squares. We then changed only
-the last layer of the model, without more training:
+The version 7 notebook does this itself, using the `validation` grids. The 282
+`review` grids weren't used to choose anything in it.
 
-- **Stricter:** every score is lowered by 0.75 (in logits), because the model
-  often added one square too many. The cutoff is now 0.5 for every object.
+- **Cutoffs:** one per object, built into the last layer, so every cutoff in
+  `grid.meta.json` is 0.5.
 - **More decisive:** scores are multiplied by 4. This doesn't change which squares
   pass the cutoff. It matters because the extension changes some squares at
-  random in 20% of 4×4 grids, more often where the model is unsure. Without it
-  the model loses about 4 points there.
-
-We chose the 0.75 on the same 282 grids, where the shipped model scores 58% with
-2.1% extra squares. Choosing on half the grids and testing on the other half, 300
-times, gives 56% and 2.6%.
+  random in 20% of 4×4 grids, more often where the model is unsure.
 
 ## Run it
 
@@ -101,7 +104,7 @@ times, gives 56% and 2.6%.
 
 `grid_model.ipynb` also needs access to
 [facebook/sam3](https://huggingface.co/facebook/sam3) on Hugging Face, your token
-in a Colab secret called `HF_TOKEN`, and the version 5 files in the same Drive.
+in a Colab secret called `HF_TOKEN`, and the version 6 files in the same Drive.
 
 Version 5 started from our version 4 models. A run in an empty Drive won't have
 them, so expect different scores.

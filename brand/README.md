@@ -4,7 +4,7 @@
 
 **The mark** is the h of hellProxy with horns. **The colour** is Styx violet, named after the river at the edge of the underworld. **The banner** is a CAPTCHA with one instruction: select all squares with horns.
 
-**trigon** is our reCAPTCHA model: a horned demon with three eyes. Write it in lowercase, followed by the version, as in **trigon V4**.
+**trigon** is our reCAPTCHA model: a horned demon with three eyes. Write it in lowercase, followed by the version, as in **trigon V7**.
 
 ## Files
 
