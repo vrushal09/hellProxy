@@ -165,13 +165,24 @@ code { font-family: var(--mono); font-size: .92em; color: var(--fg); overflow-wr
 
 .block { padding: 96px 48px 0; scroll-margin-top: 0; }
 .pair { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
-/* One strip between the page's guide lines. */
-#supported { padding-inline: 0; text-align: center; }
-.support { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-block: 1px solid var(--rule); }
-.support li { display: grid; justify-items: center; padding: 36px 16px 32px; font-weight: 500; }
-.support li + li { border-left: 1px solid var(--rule); }
-.support img { width: 40px; height: 40px; margin-bottom: 14px; object-fit: contain; }
-.support small { font-size: 14px; font-weight: 400; color: var(--soft); }
+/* Our model against the one it replaced: a full-width table between the page's guide lines. */
+#trigon { padding-inline: 0; text-align: center; }
+#trigon h2 { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 48px; line-height: 1; }
+#trigon > p { max-width: 30em; margin: 20px auto 0; padding: 0 24px; font-size: 17px; color: var(--soft); text-wrap: balance; }
+#trigon > small { display: block; max-width: 52em; margin: 20px auto 0; padding: 0 24px; font-size: 14px; color: var(--soft); }
+.bench { width: 100%; margin-top: 36px; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--rule); text-align: left; }
+.bench th, .bench td { padding: 13px 24px; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.bench :is(th, td):first-child { width: 32%; padding-left: 48px; }
+.bench :is(th, td):not(:first-child) { padding-right: 48px; }
+.bench thead th { font-size: 14px; color: var(--soft); }
+.bench thead th:nth-child(2) { color: var(--fg); font-weight: 500; }
+.bench .total { background: var(--shade); }
+.bench .total th { font-weight: 500; }
+.bench b { display: inline-block; width: 6.2em; font: 400 15px var(--mono); letter-spacing: -0.02em; color: var(--soft); }
+.bench .win b { font-weight: 500; color: var(--fg); }
+/* --n is the score, out of 100. */
+.bench i { display: inline-block; width: calc(100% - 6.6em); height: 10px; vertical-align: middle; background: linear-gradient(var(--soft) 0 0) 0 / calc(var(--n) * 1%) 100% no-repeat, var(--rule); }
+.bench td:nth-child(2) i { background-image: linear-gradient(var(--styx) 0 0); }
 .faq { padding-bottom: 96px; }
 .faq .item { border-bottom: 1px solid var(--rule); }
 .faq button { justify-content: space-between; gap: 16px; padding: 16px 0; }
@@ -237,11 +248,13 @@ footer { background: var(--shade); border-top: 1px solid var(--rule); position: 
   .nav nav a:first-child { border-top: 0; }
 }
 @media (max-width: 600px) {
-  .support { grid-template-columns: 1fr; }
-  .support li { grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; justify-items: start; padding: 16px 24px; font-size: 15px; text-align: left; }
-  .support small { font-size: 13px; }
-  .support li + li { border-left: 0; border-top: 1px solid var(--rule); }
-  .support img { width: 28px; height: 28px; margin: 0; }
+  #trigon h2 { font-size: 36px; }
+  #trigon h2 img { width: 140px; height: 34px; }
+  .bench th, .bench td { padding: 11px 8px; font-size: 15px; }
+  .bench :is(th, td):first-child { width: 36%; padding-left: 20px; }
+  .bench :is(th, td):not(:first-child) { padding-right: 20px; }
+  .bench b { width: auto; }
+  .bench i { display: block; width: 100%; height: 6px; margin-top: 4px; }
   .iso { width: 312px; }
   .hero { padding: 48px 20px; }
   .claims { font-size: 13px; }

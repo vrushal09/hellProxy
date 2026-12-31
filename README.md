@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner/banner.png">
-    <img src="brand/banner/banner.gif" alt="hellProxy, an open-source CAPTCHA solver by Mehta Vrushal" width="100%">
+    <img src="brand/banner/banner.gif" alt="hellProxy, an open-source CAPTCHA solver by Mehta Vrushal, powered by trigon V7" width="100%">
   </picture>
 </p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  Powered by <a href="#trigon"><b>trigon V4</b></a>
+  Powered by <a href="#trigon"><b>trigon V7</b></a>
 </p>
 
 <p align="center">
@@ -50,13 +50,22 @@ Needs Chrome 111 or newer. There is nothing to configure.
   <img src="brand/logo/trigon-lockup-light.svg" alt="trigon" width="220">
 </picture>
 
-**trigon V4** is our own pair of models for reCAPTCHA image grids. Both run on your device.
+**trigon V7** is our own pair of models for reCAPTCHA image grids. Both run on your device.
 
-| | 3×3 grids | 4×4 grids |
+| Whole grids solved first try | trigon V7 | Raptor |
 | --- | --- | --- |
-| **Whole grids solved first try** | About 76%, on 300 real grids | About 56%, on 282 real grids |
-| **Objects** | 16 | 11 |
-| **Size** | 16 MB | 26 MB |
+| **4×4 grids** | **59%** | 52% |
+| Motorcycles | **45%** | 28% |
+| Bicycles | **67%** | 57% |
+| Buses | 65% | **71%** |
+| Traffic lights | **58%** | 56% |
+| Stairs | 44% | **61%** |
+| Crosswalks | **75%** | 58% |
+| **3×3 grids** | About 76% | **79%** |
+
+Tested on 282 real 4×4 grids and 300 real 3×3 grids. Only 18 of the 4×4 grids show stairs and 12 show crosswalks. Raptor is the MIT-licensed solver hellProxy builds on, and our models learned partly from its answers.
+
+trigon knows 16 objects in 3×3 grids and 11 in 4×4 grids. The two models take 44 MB together.
 
 [How they were trained and tested](training/README.md) · [Licences](extension/THIRD_PARTY_NOTICES.md)
 

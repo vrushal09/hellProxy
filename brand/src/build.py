@@ -19,7 +19,7 @@ STYX = "#A584FF"
 DEPTHS = "#8E68F5"
 ASH = "#F7F2FF"
 
-MODEL_VERSION = "V4"  # of trigon, our model, shown on the banner
+MODEL_VERSION = "V7"  # of trigon, our model, shown on the banner
 FRAMES = 88  # of the animated banner
 
 # --- Mark: a lowercase h that grew horns ------------------------------------
@@ -107,6 +107,7 @@ SMALL = {
     "d": (1, 1, 15, 17, 17, 17, 15), "w": (0, 0, 17, 17, 21, 21, 10),
     "g": (0, 0, 15, 17, 17, 15, 1, 14), "i": (4, 0, 12, 4, 4, 4, 14),
     "V": (17, 17, 17, 17, 17, 10, 4), "4": (2, 6, 10, 18, 31, 2, 2),
+    "7": (31, 1, 2, 4, 8, 8, 8),
 }
 
 

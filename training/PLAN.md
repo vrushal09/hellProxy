@@ -1,46 +1,32 @@
-# Plan for the next model (version 7)
+# Plan for the next model (version 8)
 
 **Goal:** fix the weak spots of our 4×4 model: buses, stairs and extra squares.
 
-Version 6 replaced Raptor's 4×4 model. It gets about 56% of real 4×4 grids fully
-right against Raptor's 52%, but it shipped with two of our checks missed:
+Version 7 gets 59% of real 4×4 grids fully right against Raptor's 52%, but it
+shipped with two of our checks missed:
 
-| Check | Version 6 | Needed |
+| Check | Version 7 | Needed |
 | --- | --- | --- |
-| Whole 4×4 grids right, 282 `review` grids | About 56% | At least 55% |
-| Extra squares | **About 2.6%** | At most 2% |
-| Each object with 40 or more grids | **Buses 67%, Raptor 71%** | No more than 3 points below Raptor |
-| Speed in the browser | Same as Raptor | No slower |
+| Whole 4×4 grids right, 282 `review` grids | 59% | Better than version 7 |
+| Extra squares | **2.6%** | At most 2% |
+| Each object with 40 or more grids | **Buses 65%, Raptor 71%** | No more than 3 points below Raptor |
 
 ## What we know
 
-- **One square too many.** Most wrong bus grids have a single wrong square, next
-  to the bus, that shows only road or trees.
-- **Lookalikes.** Vans, trucks and trams are sometimes taken for buses.
-- **Too few new photos.** Version 6 found only 2,360 new ones, out of about 6,000
-  we wanted.
-- **The model sees squares coarsely.** It judges them from a 15×15 map of the
-  picture, so the edge of an object is blurred.
+- Version 7 added a finer view, 7,878 new photos with many buses and lookalikes,
+  and stricter labels. It misses fewer squares than version 6, but it still picks
+  extra ones, and buses didn't improve.
+- So more photos of the same kind are unlikely to be enough.
 
 ## Steps
 
-1. **Sharper view.** Give the last layer the finer 29×29 map too, and train it to
-   say where in the picture each object is.
-2. **Lookalikes.** Add photos of vans, trucks and trains, and ask SAM 3 about
-   buses in every one.
-3. **More buses and stairs**, cut so that object edges fall close to the lines
-   between squares.
-4. **Extra squares cost more** when training, and when choosing the best round and
-   the cutoffs.
-5. **Tune inside the notebook.** Make the scores more decisive there, not by hand.
+1. **Blend versions 6 and 7.** Average their weights and choose the mix on the
+   `validation` grids. This needs no new training.
+2. **Study the mistakes** on `validation` bus and stairs grids before changing
+   anything else.
+3. **Train version 8** only for the causes that turn up.
 
-Train the 4×4 model only, starting from version 6, and reuse its SAM 3 labels.
-
-## When it ships
-
-It must beat version 6 on the 282 `review` grids and pass the checks above. The
-test is small, so a result can move by about 6 points through luck. Version 6's
-tuning was chosen on those grids, so its own score there is slightly flattering.
+The test is small, so a result can move by about 6 points through luck.
 
 ## After that: 3×3
 
