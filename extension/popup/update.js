@@ -8,7 +8,7 @@
 
   const LATEST = "https://api.github.com/repos/vrushal09/hellProxy-captcha-solver/releases/latest";
   const PAGE = "https://github.com/vrushal09/hellProxy-captcha-solver/releases/tag/";
-  const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
+  const CHECK_EVERY_MS = 15 * 60 * 1000;
 
   function isNewer(latest, current) {
     const a = latest.split(".").map(Number);

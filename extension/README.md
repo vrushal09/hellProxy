@@ -77,7 +77,7 @@ workflow artifact.
 ## Update notice
 
 A copy installed from a release ZIP asks GitHub for the newest release when you
-open the popup, at most once every six hours, and links to it if it is newer.
+open the popup, at most once every 15 minutes, and links to it if it is newer.
 GitHub sees your IP address. Chrome Web Store and source installs don't check.
 
 ## Environment
