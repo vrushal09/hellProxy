@@ -50,16 +50,15 @@ Needs Chrome 111 or newer. There is nothing to configure.
   <img src="brand/logo/trigon-lockup-light.svg" alt="trigon" width="220">
 </picture>
 
-**trigon V4** is our own model for reCAPTCHA 3×3 grids. It runs on your device.
+**trigon V4** is our own pair of models for reCAPTCHA image grids. Both run on your device.
 
-| | |
-| --- | --- |
-| **Size** | 16 MB |
-| **Whole grids solved first try** | About 76%, on 300 real grids |
-| **Objects** | 16 |
-| **Training** | [How it was trained and tested](training/README.md) |
+| | 3×3 grids | 4×4 grids |
+| --- | --- | --- |
+| **Whole grids solved first try** | About 76%, on 300 real grids | About 56%, on 282 real grids |
+| **Objects** | 16 | 11 |
+| **Size** | 16 MB | 26 MB |
 
-4×4 grids use a [third-party model](extension/THIRD_PARTY_NOTICES.md).
+[How they were trained and tested](training/README.md) · [Licences](extension/THIRD_PARTY_NOTICES.md)
 
 ## Privacy
 

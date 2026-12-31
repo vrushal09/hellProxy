@@ -7,8 +7,9 @@ with any redistribution.
 
 | Component | Where it is used | Origin / notes |
 | --- | --- | --- |
-| Raptor reCAPTCHA solver (v0.2.4100) | `captcha/recaptcha.js`, `captcha/recaptcha_ai.js`, `captcha/phash-browser.js`, `eventhook.js`, `eventhook/loader.js`, `models/grid.onnx`, `models/grid.meta.json` | Built from the supplied `recaptcha-solver` extension ("Free AI ReCaptcha Solver by Raptor"). MIT License, see [below](#raptor-licence). The local ONNX recognition logic and the 4x4 model are unchanged; the 3x3 model and its thresholds are now ours. The original uploader, WebSocket, SQLite cache, reports, and telemetry were removed. |
+| Raptor reCAPTCHA solver (v0.2.4100) | `captcha/recaptcha.js`, `captcha/recaptcha_ai.js`, `captcha/phash-browser.js`, `eventhook.js`, `eventhook/loader.js` | Built from the supplied `recaptcha-solver` extension ("Free AI ReCaptcha Solver by Raptor"). MIT License, see [below](#raptor-licence). The local ONNX recognition logic is unchanged; the 3x3 and 4x4 models and their thresholds are now ours. The original uploader, WebSocket, SQLite cache, reports, and telemetry were removed. |
 | hellProxy 3x3 model | `models/type.onnx` | Trained by hellProxy with [`training/tile_model.ipynb`](https://github.com/vrushal09/hellProxy-captcha-solver/blob/main/training/tile_model.ipynb). It learned from the answers of Raptor's 3x3 model (MIT License, see [below](#raptor-licence)) on openly licensed photos from Open Images, COCO and Wikimedia Commons. Each photo's author, source and licence is in [`training/PHOTO_CREDITS.csv`](https://github.com/vrushal09/hellProxy-captcha-solver/blob/main/training/PHOTO_CREDITS.csv). |
+| hellProxy 4x4 model | `models/grid.onnx`, `models/grid.meta.json` | Trained by hellProxy with [`training/grid_model.ipynb`](https://github.com/vrushal09/hellProxy-captcha-solver/blob/main/training/grid_model.ipynb). It learned from labels made by Meta's SAM 3 (SAM License, see [`SAM_LICENSE.txt`](SAM_LICENSE.txt)) and from the answers of Raptor's 4x4 model (MIT License, see [below](#raptor-licence)), on the same kinds of openly licensed photos. They are credited in the same [`training/PHOTO_CREDITS.csv`](https://github.com/vrushal09/hellProxy-captcha-solver/blob/main/training/PHOTO_CREDITS.csv). SAM 3 itself is not included. |
 | hektCaptcha (v0.3.2, credits to NopeCHA) | `hcaptcha.js.LICENSE.txt`, `models/mobileone-s0.ort`, `models/nms-yolov5-det.ort`, `models/mask-yolov5-seg.ort`, `dist/ort-wasm*.wasm` | Built from the supplied `hCaptcha&reCaptcha_extension_build`. Its content script has been replaced; these leftover assets are no longer used. The bundle's own license file is included. |
 | ONNX Runtime Web | `libs/onnxruntime-web/*`, `dist/*` | Microsoft Corporation, MIT License. `ort.esm.js` + `ort-wasm-simd-threaded.jsep.*` from the Raptor build; hCaptcha WASM files from the hektCaptcha build. |
 | hektCaptcha bundle libraries | None now | The replaced hCaptcha script included buffer (MIT, Feross Aboukhadijeh), Jimp (MIT), ieee754 (BSD-3-Clause). See `hcaptcha.js.LICENSE.txt`. |
@@ -25,8 +26,8 @@ endpoint is contacted.
 
 ## Raptor licence
 
-This covers the Raptor files listed above, and our 3x3 model as far as it is
-derived from Raptor's.
+This covers the Raptor files listed above, and our 3x3 and 4x4 models as far as
+they are derived from Raptor's.
 
 ```text
 MIT License

@@ -1,56 +1,46 @@
-# Plan for the next model (version 6)
+# Plan for the next model (version 7)
 
-**Goal:** a 4×4 model of our own that beats Raptor's, so hellProxy no longer
-needs it. Raptor's gets 52% of real 4×4 grids fully right. Ours gets 45%.
+**Goal:** fix the weak spots of our 4×4 model: buses, stairs and extra squares.
+
+Version 6 replaced Raptor's 4×4 model. It gets about 56% of real 4×4 grids fully
+right against Raptor's 52%, but it shipped with two of our checks missed:
+
+| Check | Version 6 | Needed |
+| --- | --- | --- |
+| Whole 4×4 grids right, 282 `review` grids | About 56% | At least 55% |
+| Extra squares | **About 2.6%** | At most 2% |
+| Each object with 40 or more grids | **Buses 67%, Raptor 71%** | No more than 3 points below Raptor |
+| Speed in the browser | Same as Raptor | No slower |
 
 ## What we know
 
-- **Copying Raptor has a ceiling.** Version 5 learned from Raptor's answers, and
-  a perfect copy would still stop at 52%. We need a better teacher.
-- **SAM 3 looks like that teacher.** Its labels match the checked answers on 71%
-  of the same 282 grids. That is probably a little generous, because the
-  reviewer started from those labels.
-- **Extra squares are the main gap.** Ours wrongly picks 3.2% of squares and
-  Raptor 1.8%. Both miss about 15%.
-- **Quick fixes don't work.** New cutoffs gave no real gain (46%), and averaging
-  both models gave 50%.
-- **Four objects matter most.** Motorcycles, bicycles, buses and traffic lights
-  are 85% of the 26,853 4×4 grids in recaptcha-67k.
+- **One square too many.** Most wrong bus grids have a single wrong square, next
+  to the bus, that shows only road or trees.
+- **Lookalikes.** Vans, trucks and trams are sometimes taken for buses.
+- **Too few new photos.** Version 6 found only 2,360 new ones, out of about 6,000
+  we wanted.
+- **The model sees squares coarsely.** It judges them from a 15×15 map of the
+  picture, so the edge of an object is blurred.
 
 ## Steps
 
-1. **Separate choosing from testing.** Choose cutoffs on about 1,000 grids from
-   the set's `validation` split. Keep the 282 `review` grids for the final score.
-2. **Label our photos with SAM 3.** Its
-   [licence](https://github.com/facebookresearch/sam3/blob/main/LICENSE) allows
-   free use with conditions, so check what a model trained on its labels must
-   include. You also have to request access on Hugging Face. Then label 200 photos
-   and look at them by eye. If the labels aren't better, use the largest SAM 2
-   model instead.
-3. **Add wide street photos.** Aim for 20,000 more, mostly showing those four
-   objects, with small and partly hidden ones. Include street views without the
-   object, to cut the extra squares.
-4. **Match how reCAPTCHA marks squares.** Tune how much of a square an object
-   must cover, separately for each object.
-5. **Train the 4×4 model only**, starting from version 5. Learn mostly from the
-   SAM 3 labels, and from Raptor only where the two agree.
-6. **Test after every round** on the `validation` grids, and stop when the score
-   stops rising.
+1. **Sharper view.** Give the last layer the finer 29×29 map too, and train it to
+   say where in the picture each object is.
+2. **Lookalikes.** Add photos of vans, trucks and trains, and ask SAM 3 about
+   buses in every one.
+3. **More buses and stairs**, cut so that object edges fall close to the lines
+   between squares.
+4. **Extra squares cost more** when training, and when choosing the best round and
+   the cutoffs.
+5. **Tune inside the notebook.** Make the scores more decisive there, not by hand.
 
-Step 2 comes first because it decides whether the rest is worth running. It needs
-no training.
+Train the 4×4 model only, starting from version 6, and reuse its SAM 3 labels.
 
 ## When it ships
 
-| Check | Needed |
-| --- | --- |
-| Whole 4×4 grids right, 282 `review` grids | At least 55% |
-| Extra squares | At most 2% |
-| Each object with 40 or more grids | No more than 3 points below Raptor |
-| Speed in the browser | No slower than now |
-
-The test has only 282 grids, so a result can move by about 6 points through luck.
-That is why the goal is 55% and not 52%. If the model misses it, Raptor's stays.
+It must beat version 6 on the 282 `review` grids and pass the checks above. The
+test is small, so a result can move by about 6 points through luck. Version 6's
+tuning was chosen on those grids, so its own score there is slightly flattering.
 
 ## After that: 3×3
 
