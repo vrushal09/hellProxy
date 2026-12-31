@@ -43,6 +43,13 @@ Needs Chrome 111 or newer. There is nothing to configure.
 | <img src="docs/logos/recaptcha.svg" alt="" width="24"> | **reCAPTCHA audio** | Audio challenge | ⏳ Coming soon |
 | | **Text CAPTCHAs** | Typed characters | ⏳ Coming soon |
 
+| reCAPTCHA v2, 3×3 grid | hCaptcha, checkbox |
+| :---: | :---: |
+| <img src="docs/demos/recaptcha-3x3.gif" alt="hellProxy picks the fire hydrants in a reCAPTCHA 3×3 grid until the green tick appears" width="380"> | <img src="docs/demos/hcaptcha.gif" alt="hellProxy ticks the hCaptcha checkbox and passes" width="380"> |
+| Shown at 2× speed. This is the second grid of the solve; reCAPTCHA rejected the first. | Shown at normal speed. No image challenge appeared. |
+
+Recorded on our own test page.
+
 ## trigon
 
 <picture>
